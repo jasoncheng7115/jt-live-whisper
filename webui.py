@@ -1306,7 +1306,7 @@ def _get_config():
         "default_engine": "llm" if llm_host else "nllb",
         "sck": sck, "is_macos": sys.platform == "darwin",
         "is_linux": sys.platform.startswith("linux"),
-        "last": last, "version": "2.34.1",
+        "last": last, "version": "2.35.0",
         # 網頁需要的後端功能等級：只換了檔案、WebUI 沒重開時，新網頁會連到舊後端（2026-10-09 Mac 實際發生：
         # 「無法取得文字轉語音狀態」）。網頁發現等級不夠就請使用者重新啟動 WebUI，不會亂報錯
         "api_level": 2, "interp_rate_default": _TM_INTERP_RATE_DEFAULT,
@@ -1707,6 +1707,126 @@ async def api_files(request: Request):
                 size_mb = round(st.st_size / 1048576, 1)
                 files.append({"name": f.name, "size": size_mb, "path": str(f)})
     return JSONResponse({"files": files, "dir": str(rec_dir)})
+
+
+# ── 逐字稿編輯（v2.35.0）：會後改錯字、講者取名字與合併、存檔後重產字幕與 HTML、重新產生摘要 ──
+# 讀取＝read；存檔與重新摘要＝admin。路徑只收 logs/ 底下的 .txt（resolve 之後檢查 parents，跟 /logs 下載同一套）
+def _transcript_path(rel):
+    logs_dir = (BASE_DIR / "logs").resolve()
+    rel = str(rel or "").replace("\\", "/")
+    if rel.startswith("logs/"):
+        rel = rel[5:]
+    target = (logs_dir / rel).resolve()
+    if logs_dir not in target.parents or target.suffix.lower() != ".txt" or not target.is_file():
+        return None
+    return target
+
+
+def _transcript_mod():
+    try:
+        import jtlw_transcript
+        return jtlw_transcript
+    except Exception:
+        return None
+
+
+_TRANSCRIPT_MISSING = "找不到 jtlw_transcript.py（升級沒有完成）：重新執行一次安裝程式的升級"
+
+
+@app.get("/api/transcripts")
+async def api_transcripts(request: Request):
+    """可以編輯的逐字稿：logs/ 與它底下一層資料夾（離線處理每個檔一個資料夾）裡檔名有「逐字稿」的 .txt"""
+    err = _check_auth(request, "read")
+    if err:
+        return JSONResponse({"ok": False, "error": err}, status_code=403)
+    jt = _transcript_mod()
+    logs_dir = BASE_DIR / "logs"
+    out = []
+    if logs_dir.is_dir():
+        cands = list(logs_dir.glob("*.txt")) + list(logs_dir.glob("*/*.txt"))
+        for f in cands:
+            if "逐字稿" not in f.name or (jt and f.name.endswith(jt.BACKUP_SUFFIX)):
+                continue
+            st = f.stat()
+            out.append({"path": f.relative_to(BASE_DIR).as_posix(), "name": f.name,
+                        "dir": f.parent.name if f.parent != logs_dir else "", "mtime": st.st_mtime,
+                        "size": round(st.st_size / 1024, 1)})
+    out.sort(key=lambda x: x["mtime"], reverse=True)
+    return JSONResponse({"ok": True, "files": out[:300]})
+
+
+@app.get("/api/transcript")
+async def api_transcript(request: Request):
+    err = _check_auth(request, "read")
+    if err:
+        return JSONResponse({"ok": False, "error": err}, status_code=403)
+    jt = _transcript_mod()
+    if jt is None:
+        return JSONResponse({"ok": False, "error": _TRANSCRIPT_MISSING}, status_code=503)
+    target = _transcript_path(request.query_params.get("path"))
+    if target is None:
+        return JSONResponse({"ok": False, "error": "找不到這份逐字稿"}, status_code=404)
+    d = await asyncio.to_thread(jt.load, str(target))
+    d["ok"] = True
+    d["path"] = target.relative_to(BASE_DIR).as_posix()
+    if d.get("audio"):
+        d["audio"] = Path(d["audio"]).resolve().relative_to(BASE_DIR.resolve()).as_posix()
+    d["summary"] = bool(jt.summary_of(str(target)))
+    return JSONResponse(d)
+
+
+@app.post("/api/transcript/save")
+async def api_transcript_save(request: Request, body: dict = {}):
+    err = _check_auth(request, "admin")
+    if err:
+        return JSONResponse({"ok": False, "error": err}, status_code=403)
+    jt = _transcript_mod()
+    if jt is None:
+        return JSONResponse({"ok": False, "error": _TRANSCRIPT_MISSING}, status_code=503)
+    target = _transcript_path(body.get("path"))
+    if target is None:
+        return JSONResponse({"ok": False, "error": "找不到這份逐字稿"}, status_code=404)
+    try:
+        r = await asyncio.to_thread(jt.save, str(target), str(body.get("sha") or ""), body.get("edits") or {},
+                                    body.get("names") or {}, body.get("merge") or {})
+    except jt.TranscriptError as e:
+        return JSONResponse({"ok": False, "error": str(e)}, status_code=409 if "被改過" in str(e) else 400)
+    except (ValueError, TypeError) as e:
+        return JSONResponse({"ok": False, "error": f"修改內容格式不對：{e}"}, status_code=400)
+    r["ok"] = True
+    return JSONResponse(r)
+
+
+@app.post("/api/transcript/summarize")
+async def api_transcript_summarize(request: Request, body: dict = {}):
+    """對這份逐字稿重新產生摘要（主程式 --resummarize，進度與結果跟一般作業一樣顯示）。
+    有作業正在跑時不開始：_start_proc 會先停掉正在跑的（可能是別人正在錄的會議）"""
+    err = _check_auth(request, "admin")
+    if err:
+        return JSONResponse({"ok": False, "error": err}, status_code=403)
+    target = _transcript_path(body.get("path"))
+    if target is None:
+        return JSONResponse({"ok": False, "error": "找不到這份逐字稿"}, status_code=404)
+    if _proc is not None and _proc.poll() is None:
+        return JSONResponse({"ok": False, "error": "目前有作業在執行，結束後再重新產生摘要"}, status_code=409)
+    try:
+        cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8")) if CONFIG_FILE.exists() else {}
+    except Exception:
+        cfg = {}
+    last = cfg.get("webui_last") or {}
+    args = ["--resummarize", str(target)]
+    model = str(body.get("summary_model") or last.get("summary_model") or "").strip()
+    if model:
+        args += ["--summary-model", model]
+    host = str(body.get("llm_host") or last.get("llm_host") or "").strip()
+    if host:
+        if _tm_parse_llm_host:
+            _h, _p, _perr = _tm_parse_llm_host(host)
+            if _perr:
+                return JSONResponse({"ok": False, "error": f"LLM 主機：{_perr}"}, status_code=400)
+        args += ["--llm-host", host]
+    pid = await asyncio.to_thread(_start_proc, args)
+    return {"ok": True, "status": "started", "pid": pid, "args": args}
 
 
 from fastapi import UploadFile, File as FastFile

@@ -141,7 +141,7 @@
   </aside>
   <article class="doc-body md">
 <h1 id="jt-live-whisper-安裝與使用-sop">jt-live-whisper 安裝與使用 SOP</h1>
-<p>即時英翻中字幕系統 v2.34.1 (by Jason Cheng)</p>
+<p>即時英翻中字幕系統 v2.35.0 (by Jason Cheng)</p>
 <table>
 <thead>
 <tr>
@@ -1401,6 +1401,28 @@ v2.27.0 起安裝程式（含 <code>-Upgrade</code>）在 Windows 預設狀態�
 <li><strong>結束 WebUI</strong>：在執行它的終端機按一次 Ctrl+C，畫面會顯示「正在停止 WebUI...」；有錄音或朗讀在進行時會先等它存完檔。急著結束就再按一次 Ctrl+C，WebUI 立刻結束，錄音或朗讀照樣在背景存完檔（v2.27.0 起；先前存檔中再按 Ctrl+C 會讓 WebUI 卡住、怎麼按都結束不了）</li>
 <li>淺色/深色主題切換</li>
 <li>字幕轉發：即時字幕自動轉發到通訊平台（見下方說明）</li>
+<li>會後編輯逐字稿：講者取名字、合併講者、改錯字，改完可以重新產生摘要（v2.35.0 起，見下方說明）</li>
+</ul>
+<h4 id="編輯逐字稿v2350-起">編輯逐字稿（v2.35.0 起）</h4>
+<p>處理完的逐字稿可以直接在 WebUI 修改，不用自己開文字檔改：</p>
+<ol>
+<li>按頁首的「<strong>逐字稿</strong>」選一份（列出 <code>logs/</code> 與它底下資料夾裡檔名有「逐字稿」的 .txt），或在處理完成的卡片上按「<strong>編輯逐字稿</strong>」</li>
+<li>視需要修改：<ul>
+<li><strong>講者</strong>：每位講者旁邊填名字（例如「王經理」）。存檔後逐字稿寫成 <code>[Speaker 1：王經理]</code>（保留原本的編號，之後還能再改），HTML 逐字稿與重新產生的摘要都用名字</li>
+<li><strong>合併講者</strong>：同一個人被拆成兩位時，在其中一位選「併入 Speaker N」，存檔後都算那一位</li>
+<li><strong>尋找與取代</strong>：聽錯的同一個詞（例如專有名詞）一次全部改掉</li>
+<li><strong>內容</strong>：直接改每一行；整行清空＝刪掉那一行；點時間可以從那裡播放錄音（同一個資料夾有錄音副本時）</li>
+</ul>
+</li>
+<li>按「<strong>儲存</strong>」。同一個資料夾的字幕檔（SRT、VTT）與 HTML 逐字稿會一起更新（HTML 保留原本的處理資訊，加一行「逐字稿已在 WebUI 修改」）；第一次存檔會把原本的檔案留成 <code>…_編輯前.txt</code>，之後再存不會覆蓋它</li>
+<li>要讓摘要也跟著改，按「<strong>儲存並重新產生摘要</strong>」：用前次在 WebUI 選的摘要模型與 LLM 伺服器重新做摘要，<strong>取代</strong>同一個資料夾裡舊的摘要，進度與結果跟一般作業一樣顯示。只做摘要，不會再用 LLM 校正你剛改好的逐字稿。命令列的寫法見 4-11</li>
+</ol>
+<p>注意：</p>
+<ul>
+<li>存檔與重新產生摘要要<strong>管理密碼</strong>（從別台電腦連時）；唯讀身分只能看</li>
+<li>打開之後，檔案若被別的作業（例如還在跑的 LLM 校正）或另一個分頁改過，存檔時會擋下來、請你重新載入，不會蓋掉別人的修改</li>
+<li>即時模式的逐字稿沒有起訖時間：可以改文字，但字幕與 HTML 不會重產，也不能重新產生摘要（用 4-11 的 <code>--summarize</code>）</li>
+<li>有作業在執行時不能重新產生摘要（避免中斷正在進行的錄音或辨識）</li>
 </ul>
 <h4 id="讓別台電腦手機連-webuiv2341-起新安裝預設只限本機">讓別台電腦、手機連 WebUI（v2.34.1 起新安裝預設只限本機）</h4>
 <p>新安裝的 WebUI <strong>只有執行它的這台電腦打得開</strong>，同網段的其他電腦、手機連不進來。要從別台看字幕或操作：</p>
@@ -1622,6 +1644,11 @@ v2.27.0 起安裝程式（含 <code>-Upgrade</code>）在 Windows 預設狀態�
 <tr>
 <td><code>--summarize [FILE ...]</code></td>
 <td>摘要模式：讀取記錄檔生成摘要（與 --input 合用時不需指定檔案）</td>
+<td></td>
+</tr>
+<tr>
+<td><code>--resummarize FILE</code></td>
+<td>對離線處理產生的時間逐字稿重新產生摘要，寫在同一個資料夾、取代原本的摘要（只做摘要，不再校正逐字稿；編輯逐字稿之後用，v2.35.0 起）</td>
 <td></td>
 </tr>
 <tr>
@@ -2594,6 +2621,9 @@ v2.27.0 起安裝程式（含 <code>-Upgrade</code>）在 Windows 預設狀態�
 </code></pre>
 <p>摘要完成後狀態列會凍結顯示最終統計（時間、tokens、速度），按 ESC 鍵退出。</p>
 <p>摘要檔會儲存在 <code>logs/</code> 子資料夾下，與記錄檔相同位置。</p>
+<p><strong>改過逐字稿之後重新產生摘要</strong>（v2.35.0 起）：離線處理的時間逐字稿（例如在 WebUI 改了講者名字或錯字）要讓摘要跟著更新，用 <code>--resummarize</code>，摘要寫在同一個資料夾、取代原本的摘要（<code>--summarize</code> 則是另外產生一份新的）：</p>
+<pre><code class="language-bash">./start.sh --resummarize &quot;logs/會議錄音_20261127_100000/中文_時間逐字稿_會議錄音_20261127_100000.txt&quot; --summary-model qwen3.8:27b --llm-host 192.168.1.40:11434
+</code></pre>
 <h4 id="會議摘要的內容v2250-起">會議摘要的內容（v2.25.0 起）</h4>
 <p>摘要改用 <a href="https://jasoncheng7115.github.io/jt-doc-tools/">jt-doc-tools</a> 的會議分析（程式原封不動搬過來，放在 <code>jtdt_meeting/</code>）：</p>
 <table>

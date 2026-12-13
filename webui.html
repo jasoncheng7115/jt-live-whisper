@@ -245,6 +245,27 @@ kbd{display:inline-block;font-family:inherit;font-size:10px;padding:1px 5px;bord
 .tts-def{font-size:11px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px}.tts-builtin{font-size:11px;background:var(--text-dim);color:#fff;border-radius:4px;padding:1px 6px}
 .tts-imp{border:1px dashed var(--input-border);border-radius:var(--radius-sm);padding:12px;margin:8px 0 14px}
 @media(max-width:640px){.tts-box{padding:18px 14px 14px}.tts-ov{padding:60px 8px 90px}}
+/* 逐字稿編輯（v2.35.0） */
+.tr-box{max-width:980px}
+.tr-files{max-height:60vh;overflow-y:auto;border:1px solid var(--border-light);border-radius:var(--radius-sm)}
+.tr-file{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--border-light);cursor:pointer;font-size:13px}
+.tr-file:last-child{border-bottom:none}.tr-file:hover{background:var(--bg2)}
+.tr-file .tr-fn{flex:1;min-width:0;overflow-wrap:anywhere}.tr-file .tr-fd{color:var(--text-dim);font-size:12px;white-space:nowrap}
+.tr-spk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--border-light)}
+.tr-spk:last-child{border-bottom:none}
+.tr-spk .tr-sl{min-width:120px;font-size:13px;font-weight:600}
+.tr-spk input{flex:1;min-width:140px}.tr-spk .csel{min-width:170px}
+.tr-lines{max-height:52vh;overflow-y:auto;border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:4px 10px}
+.tr-seg{padding:8px 0;border-bottom:1px solid var(--border-light)}.tr-seg:last-child{border-bottom:none}
+.tr-meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-dim);margin-bottom:4px}
+.tr-ts{border:1px solid var(--border);background:var(--bg2);color:var(--accent);border-radius:4px;padding:1px 8px;font-size:12px;cursor:pointer;font-family:inherit}
+.tr-ln{display:flex;gap:8px;align-items:flex-start;margin:3px 0}
+.tr-ln .tr-lb{font-size:12px;color:var(--text-dim);padding-top:7px;min-width:22px}
+.tr-ln textarea{flex:1;resize:vertical;min-height:34px;line-height:1.5;font-family:inherit;font-size:14px}
+.tr-ln textarea.tr-chg{border-color:var(--orange)}
+.tr-ln textarea.tr-del{text-decoration:line-through;opacity:.6}
+.tr-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.tr-sec{font-size:13px;font-weight:700;margin:12px 0 6px}
 /* 文字轉語音（v2.27.0）：輸入來源選「文字內容朗讀／文字轉語音檔」時，辨識相關的區塊整組藏起來 */
 #ttsArea,#rTtsMode,#rTtsOut{display:none}
 .tts-on #ttsArea,.tts-on #rTtsMode,.tts-on #rTtsOut{display:block}
@@ -261,7 +282,7 @@ body.dark .ver-warn{background:#3a2f0b;color:#ffda6a;border-color:#665216}
 <body>
 <div class="hdr">
   <div class="hdr-left"><span class="hdr-dot" id="dot"></span><a class="hdr-title" href="https://github.com/jasoncheng7115/jt-live-whisper" target="_blank" style="color:#fff;text-decoration:none">jt-live-whisper</a><span class="hdr-ver" id="verLabel"></span><div class="hdr-stats"><span id="hMode">--</span><span id="hSource" style="opacity:.6"></span><span class="hdr-timer" id="hTimer" style="display:none"></span></div></div>
-  <div class="hdr-right"><button class="hdr-btn" onclick="toggleTheme()" id="tBtn">深色主題</button></div>
+  <div class="hdr-right"><button class="hdr-btn" onclick="trOpen()" id="trBtn" title="會後修改逐字稿：改錯字、講者取名字、合併講者，改完可以重新產生摘要">逐字稿</button><button class="hdr-btn" onclick="toggleTheme()" id="tBtn">深色主題</button></div>
 </div>
 <div class="setup" id="pSetup">
 <div class="cfg-loading" id="cfgLoading"><div class="cfg-spinner"></div><div style="margin-top:12px;color:var(--text-dim);font-size:14px" id="cfgLoadingText">載入設定中...</div></div>
@@ -588,6 +609,34 @@ body.dark .ver-warn{background:#3a2f0b;color:#ffda6a;border-color:#665216}
     <div class="tts-row" style="margin-bottom:6px"><div class="fg" style="flex:1;margin-bottom:0"><input id="ttsPrevText" maxlength="300" placeholder="輸入一句話，預覽會怎麼念（不合成）"></div><button class="test-btn btn-ic" onclick="ttsPreview()"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>預覽念法</button></div>
     <div class="tts-note" id="ttsPrevOut" style="margin-bottom:10px"></div>
     <button class="test-btn btn-ic" onclick="ttsSaveDict()"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>儲存字典</button><span id="ttsDictResult" style="margin-left:8px;font-size:12px"></span>
+  </div>
+</div>
+<!-- 逐字稿編輯（v2.35.0）：選檔 → 講者取名字／合併、改文字、尋找取代 → 存檔（重產字幕與 HTML）→ 可以重新產生摘要 -->
+<div class="tts-ov" id="trDlg" onclick="if(event.target===this)trClose()">
+  <div class="tts-box tr-box" role="dialog" aria-label="編輯逐字稿">
+    <button class="tts-x" onclick="trClose()" aria-label="關閉">×</button>
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 20h9" stroke="currentColor" stroke-linecap="round"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-linejoin="round"/></svg><span id="trTitle">編輯逐字稿</span></h3>
+    <div id="trPick">
+      <div class="tts-note" style="margin-bottom:8px">選一份逐字稿。改好存檔時，同一個資料夾的字幕檔（SRT、VTT）與 HTML 逐字稿會一起更新；第一次存檔會把原本的檔案留一份「_編輯前.txt」。</div>
+      <div class="fg"><input id="trFilter" placeholder="篩選檔名" oninput="trRenderFiles()"></div>
+      <div class="tr-files" id="trFiles"><div class="tts-note" style="padding:10px">載入中...</div></div>
+    </div>
+    <div id="trEdit" style="display:none">
+      <div class="tts-note" id="trInfo" style="margin-bottom:8px"></div>
+      <audio id="trAudio" controls preload="metadata" style="width:100%;display:none;margin-bottom:8px"></audio>
+      <div id="trSpkWrap"><div class="tr-sec">講者</div><div class="tts-note" style="margin-bottom:4px">填名字之後，逐字稿、HTML 與重新產生的摘要都會用名字；同一個人被拆成兩位時用「併入」。</div><div id="trSpk"></div></div>
+      <div class="tr-sec">尋找與取代</div>
+      <div class="tts-row"><div class="fg" style="flex:1;min-width:140px;margin-bottom:0"><input id="trFind" placeholder="尋找（例如聽錯的專有名詞）"></div><div class="fg" style="flex:1;min-width:140px;margin-bottom:0"><input id="trRepl" placeholder="取代為"></div><button class="test-btn" onclick="trReplaceAll()">全部取代</button></div>
+      <div class="tts-note" id="trReplOut" style="margin:4px 0 0"></div>
+      <div class="tr-sec">內容 <span class="tts-note" style="font-weight:400">點時間可以從那裡播放；整行清空＝刪掉那一行</span></div>
+      <div class="tr-lines" id="trLines"></div>
+      <div class="tr-bar">
+        <button class="test-btn btn-ic" id="trSaveBtn" onclick="trSave(false)"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>儲存</button>
+        <button class="test-btn btn-ic" id="trSumBtn" onclick="trSave(true)" title="存檔之後用前次的摘要模型與 LLM 伺服器重新產生摘要，取代同一個資料夾裡舊的摘要"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>儲存並重新產生摘要</button>
+        <button class="test-btn" onclick="trBack()">換一份</button>
+        <span id="trResult" style="font-size:12px"></span>
+      </div>
+    </div>
   </div>
 </div>
 <script>
@@ -981,7 +1030,7 @@ function _showLiveIn(live){
   $('sModel').textContent=_ttsM?((curCfg.model||'VoxCPM2')+(curCfg.asrLoc?' · '+curCfg.asrLoc:'')):(curCfg.model?(curCfg.asrLoc+' '+curCfg.model):'');
   // 純錄音沒有轉錄：不顯示句數、模型、場景、降噪（v2.26.3）；右上的音量波形照畫
   const _isRecMode=curCfg.mode==='record';
-  $('sCount').style.display=_isRecMode?'none':'';$('bModel').style.display=_isRecMode?'none':'';
+  $('sCount').style.display=(_isRecMode||curCfg.mode==='summary')?'none':'';$('bModel').style.display=(_isRecMode||!$('sModel').textContent)?'none':'';
   const hasEng=curCfg.engine&&!['en','zh','ja','ko','record'].includes(curCfg.mode);
   const _eLbl=hasEng?(curCfg.engine==='llm'?'LLM '+(cselVal($('iLlmModel'))||''):'本機 '+curCfg.engine.toUpperCase()):'';
   $('sEngine').textContent=_eLbl;$('bTrans').style.display=hasEng?'inline-flex':'none';
@@ -1099,6 +1148,9 @@ function _renderDisc(){
   if(_outputDirs.length||_rpBtn){
     h+='<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+_rpBtn;
     if(_outputDirs.length)h+='<button onclick="openOutputFolder()" style="padding:6px 16px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:12px">開啟資料夾</button>';
+    const _trF=_outputFiles.find(f=>/\.txt$/i.test(f.name)&&f.name.includes('逐字稿')&&!f.name.includes('摘要')&&!/_編輯前\.txt$/.test(f.name));
+    _trOutPath=_trF?_trF.path.replace(/\\/g,'/'):'';
+    if(_trF)h+='<button onclick="trOpen(_trOutPath)" style="padding:6px 16px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);color:var(--text);cursor:pointer;font-size:12px">編輯逐字稿</button>';
     h+='<button onclick="tryBackToSetup()" style="padding:6px 16px;border:none;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;font-size:12px">回到設定</button>';
     h+='</div>';
   }else{
@@ -1852,6 +1904,100 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){['ttsVoiceDlg','tts
 // 網頁比執行中的 WebUI 新（只換了檔案、WebUI 沒重開）：說清楚，不要亂報錯（2026-10-09 Mac「無法取得文字轉語音狀態」）
 function _verWarn(){if($('verWarn'))return;const d=document.createElement('div');d.id='verWarn';d.className='ver-warn';
   d.textContent='程式已經更新，但執行中的 WebUI 還是舊版：請停止 WebUI（在執行它的終端機按 Ctrl+C）後再啟動一次，新功能才能用';document.body.insertBefore(d,document.body.firstChild)}
+/* 逐字稿編輯（v2.35.0）：後端 /api/transcripts、/api/transcript、/api/transcript/save、/api/transcript/summarize */
+let _trFiles=[],_tr=null,_trOutPath='';
+function _trDirty(){if(!_tr)return false;return Object.keys(_trEdits()).length||Object.keys(_trNames()).length||Object.keys(_trMerge()).length}
+function trOpen(path){
+  $('trDlg').classList.add('on');$('trResult').textContent='';
+  if(path){trLoad(path);return}
+  trBack();
+}
+function trClose(){
+  if(_trDirty()&&!confirm('有還沒儲存的修改，確定要關閉？'))return;
+  $('trDlg').classList.remove('on');const a=$('trAudio');a.pause();_tr=null;
+}
+function trBack(){
+  if(_trDirty()&&!confirm('有還沒儲存的修改，確定要換一份？'))return;
+  _tr=null;$('trAudio').pause();$('trPick').style.display='';$('trEdit').style.display='none';$('trTitle').textContent='編輯逐字稿';
+  fetch('/api/transcripts',{headers:_authHeaders()}).then(r=>r.json()).then(d=>{
+    if(d.ok===false){$('trFiles').innerHTML='<div class="tts-warn" style="margin:8px">'+esc(d.error||'讀取失敗')+'</div>';return}
+    _trFiles=d.files||[];trRenderFiles()}).catch(e=>{$('trFiles').innerHTML='<div class="tts-warn" style="margin:8px">讀取失敗：'+esc(String(e))+'</div>'});
+}
+function trRenderFiles(){
+  const q=($('trFilter').value||'').trim().toLowerCase();
+  const list=_trFiles.filter(f=>!q||(f.dir+'/'+f.name).toLowerCase().includes(q));
+  if(!list.length){$('trFiles').innerHTML='<div class="tts-note" style="padding:10px">'+(_trFiles.length?'沒有符合的檔案':'還沒有逐字稿（logs/ 裡檔名有「逐字稿」的 .txt）')+'</div>';return}
+  $('trFiles').innerHTML=list.map((f,i)=>{const dt=new Date(f.mtime*1000);const ds=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
+    return '<div class="tr-file" data-i="'+_trFiles.indexOf(f)+'" onclick="trLoad(_trFiles[this.dataset.i].path)"><span class="tr-fn">'+esc(f.name)+(f.dir?'<br><span class="tts-note">'+esc(f.dir)+'</span>':'')+'</span><span class="tr-fd">'+ds+'</span></div>'}).join('');
+}
+function trLoad(path){
+  $('trResult').textContent='';
+  fetch('/api/transcript?path='+encodeURIComponent(path),{headers:_authHeaders()}).then(r=>r.json()).then(d=>{
+    if(!d.ok){showToast(d.error||'讀取失敗','err');return}
+    _tr=d;_trRender()}).catch(e=>showToast('讀取失敗：'+e,'err'));
+}
+function _trRender(){
+  const d=_tr,ro=_authRole==='read';
+  $('trPick').style.display='none';$('trEdit').style.display='';
+  $('trTitle').textContent=d.path.split('/').pop();
+  const has=[d.has.srt?'SRT':'',d.has.vtt?'VTT':'',d.has.html?'HTML':''].filter(Boolean);
+  $('trInfo').innerHTML=esc(d.lines.length+' 行')+(d.kind==='live'?'（即時逐字稿：沒有起訖時間，字幕與 HTML 不會重產）':'')+(has.length?'；存檔時一起更新：'+esc(has.join('、')):'')+(d.backup?'；已有編輯前的備份':'')+(ro?'<br><b>目前是唯讀身分，只能看不能存</b>':'');
+  const a=$('trAudio');
+  if(d.audio){a.src='/'+d.audio+(_authToken?'?token='+encodeURIComponent(_authToken):'');a.style.display=''}else{a.removeAttribute('src');a.style.display='none'}
+  $('trSpkWrap').style.display=d.speakers.length?'':'none';
+  $('trSpk').innerHTML=d.speakers.map(sp=>'<div class="tr-spk fg" style="margin-bottom:0"><span class="tr-sl">Speaker '+sp.n+' <span class="tts-note" style="font-weight:400">'+sp.count+' 句</span></span>'
+      +'<input id="trName'+sp.n+'" maxlength="40" placeholder="名字（例如：王經理）"'+(ro?' disabled':'')+' oninput="_trMark()">'
+      +(ro?'':'<div class="csel csel-sm" id="trMerge'+sp.n+'" data-value=""></div>')+'</div>').join('');
+  d.speakers.forEach(sp=>{$('trName'+sp.n).value=sp.name||'';const el=$('trMerge'+sp.n);if(!el)return;cselInit(el);
+    cselSetItems(el,[{value:'',label:'不合併',tag:''}].concat(d.speakers.filter(o=>o.n!==sp.n).map(o=>({value:String(o.n),label:'併入 Speaker '+o.n+(o.name?'（'+esc(o.name)+'）':''),tag:''}))));
+    cselSetValue(el,'');el.addEventListener('change',()=>_trMergeChg(sp.n))});
+  let h='',prev=null;
+  d.lines.forEach(ln=>{
+    const key=ln.t1+'|'+(ln.t2||'')+'|'+(ln.dir||'')+'|'+(ln.spk==null?'':ln.spk);
+    if(key!==prev){if(prev!==null)h+='</div>';prev=key;
+      const who=ln.spk!=null?('Speaker '+ln.spk+(ln.name?'（'+ln.name+'）':'')):(ln.dir==='◀'?'對方':ln.dir==='▶'?'我方':'');
+      h+='<div class="tr-seg"><div class="tr-meta"><button class="tr-ts" onclick="trSeek(\''+ln.t1+'\')"'+(d.audio?'':' disabled')+'>'+esc(ln.t1+(ln.t2?'-'+ln.t2:''))+'</button><span>'+esc(who)+'</span></div>'}
+    h+='<div class="tr-ln"><span class="tr-lb">'+esc(ln.label)+'</span><div class="fg" style="flex:1;margin-bottom:0"><textarea rows="1" data-ln="'+ln.id+'"'+(ro?' readonly':'')+' oninput="_trMarkLine(this)">'+esc(ln.text)+'</textarea></div></div>'});
+  if(prev!==null)h+='</div>';
+  $('trLines').innerHTML=h||'<div class="tts-note" style="padding:10px">這份檔案沒有看得懂的逐字稿行</div>';
+  $('trSaveBtn').style.display=ro?'none':'';$('trSumBtn').style.display=ro?'none':'';
+  $('trSumBtn').disabled=d.kind!=='offline';
+  $('trSumBtn').title=d.kind!=='offline'?'重新產生摘要只支援離線處理的時間逐字稿':'存檔之後用前次的摘要模型與 LLM 伺服器重新產生摘要，取代同一個資料夾裡舊的摘要';
+  $('trLines').querySelectorAll('textarea').forEach(_trGrow);
+}
+function _trGrow(t){t.style.height='auto';t.style.height=Math.max(34,t.scrollHeight+2)+'px'}
+function _trOrig(id){const ln=_tr.lines.find(l=>l.id===id);return ln?ln.text:''}
+function _trMarkLine(t){_trGrow(t);const v=t.value.replace(/\s+/g,' ').trim(),o=_trOrig(+t.dataset.ln);t.classList.toggle('tr-chg',v!==o&&!!v);t.classList.toggle('tr-del',!v);_trMark()}
+function _trMark(){$('trResult').textContent=_trDirty()?'有還沒儲存的修改':''}
+function _trMergeChg(n){const v=cselVal($('trMerge'+n));$('trName'+n).disabled=!!v||_authRole==='read';_trMark()}
+function _trEdits(){const e={};$('trLines').querySelectorAll('textarea').forEach(t=>{const v=t.value.replace(/\s+/g,' ').trim();if(v!==_trOrig(+t.dataset.ln))e[t.dataset.ln]=v});return e}
+function _trNames(){const n={};(_tr?_tr.speakers:[]).forEach(sp=>{const el=$('trName'+sp.n);if(!el)return;const v=el.value.replace(/\s+/g,' ').trim();if(v!==(sp.name||''))n[sp.n]=v});return n}
+function _trMerge(){const m={};(_tr?_tr.speakers:[]).forEach(sp=>{const el=$('trMerge'+sp.n);if(el&&cselVal(el))m[sp.n]=+cselVal(el)});return m}
+function trSeek(ts){const a=$('trAudio');if(!a.src)return;const p=ts.split(':').map(Number);a.currentTime=p.reduce((s,x)=>s*60+x,0);a.play().catch(()=>{})}
+function trReplaceAll(){
+  const f=$('trFind').value,r=$('trRepl').value;if(!f){$('trReplOut').textContent='先填要尋找的文字';return}
+  let n=0;$('trLines').querySelectorAll('textarea').forEach(t=>{if(t.readOnly)return;const c=t.value.split(f).length-1;if(c){n+=c;t.value=t.value.split(f).join(r);_trMarkLine(t)}});
+  $('trReplOut').textContent=n?'取代了 '+n+' 處（還沒存檔）':'找不到「'+f+'」';
+}
+function trSave(thenSummary){
+  if(!_tr)return;
+  const body={path:_tr.path,sha:_tr.sha,edits:_trEdits(),names:_trNames(),merge:_trMerge()};
+  const dirty=Object.keys(body.edits).length||Object.keys(body.names).length||Object.keys(body.merge).length;
+  if(!dirty&&!thenSummary){$('trResult').textContent='沒有任何修改';return}
+  const go=()=>{if(!thenSummary){trLoad(_tr.path);return}
+    fetch('/api/transcript/summarize',{method:'POST',headers:_authHeaders(),body:JSON.stringify({path:_tr.path})}).then(r=>r.json()).then(d=>{
+      if(!d.ok){showToast(d.error||'無法重新產生摘要','err');return}
+      _tr=null;$('trDlg').classList.remove('on');$('trAudio').pause();
+      /* 跟一般「開始」一樣切到作業畫面：進度在狀態列、結束卡片列出新的摘要 */
+      curCfg={mode:'summary',recSrc:'',modeLabel:'重新產生摘要',model:'',engine:'',asrLoc:'',isFile:true,record:false,denoise:false,mic:false,diarize:false,summarize:true,subtitle_overlay:false};
+      _lastStartBody=null;showLive();$('hMode').textContent=curCfg.modeLabel}).catch(e=>showToast('無法重新產生摘要：'+e,'err'))};
+  if(!dirty){go();return}
+  $('trResult').textContent='儲存中...';
+  fetch('/api/transcript/save',{method:'POST',headers:_authHeaders(),body:JSON.stringify(body)}).then(r=>r.json()).then(d=>{
+    if(!d.ok){$('trResult').textContent='';showToast(d.error||'儲存失敗','err',8000);return}
+    showToast('已儲存：'+(d.updated||[]).length+' 個檔案'+((d.notes||[]).length?'（'+d.notes.join('；')+'）':''),'ok',6000);
+    go()}).catch(e=>{$('trResult').textContent='';showToast('儲存失敗：'+e,'err')});
+}
 </script>
 </body>
 </html>

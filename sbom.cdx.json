@@ -1,0 +1,3631 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "serialNumber": "urn:uuid:8168f455-2bff-53c2-b563-b0b9189bd3dc",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-27T00:00:00Z",
+  "component": {
+   "type": "application",
+   "bom-ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
+   "name": "jt-live-whisper",
+   "version": "2.35.0",
+   "purl": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  "properties": [
+   {
+    "name": "jtlw:note",
+    "value": "pinning：bundled＝隨這一版發佈；pinned＝安裝時下載、版本固定；install-time＝安裝當下的版本（每個人可能不同），requirement 是安裝程式要求的範圍"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "bundled:jtdt_meeting",
+   "name": "jtdt_meeting",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9062dd9164e7e25a931be72a659deaa17a7593c9a707d09c7371b4374dd746c1"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "7f5439ee5596ad79e42960b8689e05ba926291e06726d578a3a04b3762ff334e"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "25964c091ea8268fef91495ad26ee1ca6819ac5796ccb76b48acccf9c66e2ebe"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "f87b3713f4063d5ad5a29ea6575eb6d994962b613e6668064cc3ca1fbefe21a7"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "7b1391e779e5b58b2d44fe2a79a11113a201ada839c9f836ed481d4e73a959a0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "JTDT 會議分析的逐位元組副本：__init__.py、meeting_charts.py、meeting_insight.py、transcript_parse.py、zip_guard.py"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000001",
+   "name": "內建聲音 b00000000001",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b9c6373ca103da6de962cc8d5f86a34f76fd8bb118d9d58c72ae2741163a6ee1"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000002",
+   "name": "內建聲音 b00000000002",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ef19e0af553f77ae6918a9d62004f9de8929079d94d4c9dce6a17c08a772eac4"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000003",
+   "name": "內建聲音 b00000000003",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b548daa0c7d3c161764da9f85dcd96a4c4b0a3f7743f2cc0d8855decd7dda2d1"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000004",
+   "name": "內建聲音 b00000000004",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e2528315a7b359b9bdebc82e5a91f8045d0606e1fc8c52758c35b3f0692979c7"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000005",
+   "name": "內建聲音 b00000000005",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "321a4f547d015034250d7e0a56b82c33997d6b07cc0b7614f607ddb00a8bc2f1"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000006",
+   "name": "內建聲音 b00000000006",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "23cdcf344f514acd9098936888398a9e3e1d5bdf3a984611efdbd72cdd9fa9d0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000007",
+   "name": "內建聲音 b00000000007",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d544bae32b2c0ee3b59fb44814f7a1cb44e86d8eeb8b328d1a3d35b092748395"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000008",
+   "name": "內建聲音 b00000000008",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "63e702e484e88604cdf4fb84a835addad768c359554f262f9229d7148e704248"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000009",
+   "name": "內建聲音 b00000000009",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5ad13a84403bbae0494dc4c9094a1332bbfa3ce0c84f84aad16369d22d673bb6"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "bundled:voice:b00000000010",
+   "name": "內建聲音 b00000000010",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fc7232f68670f278e31a973a11eed009379ea336ee4773564eb77c1df124bc20"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "bundled"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 依文字描述產生，不是真人錄音"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg:github/vadimgrn/usbip-win2@v.0.9.8.1",
+   "name": "usbip-win2",
+   "version": "0.9.8.1",
+   "purl": "pkg:github/vadimgrn/usbip-win2@v.0.9.8.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-2-Clause"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "38cad6d4432b52d5bb9409d9ad03b72fdffc4ada4cd3a48fbeca1a2752a8518a"
+    },
+    {
+     "alg": "SHA-256",
+     "content": "cab7ff97f79275eeb5c5b8bb2eb3111ff6b6c4eead07d9bec9be5bd1e3a35800"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（Windows 口譯麥克風，選用）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "安裝程式：USBip-0.9.8.1-x64.exe、USBip-0.9.8.1-arm64.exe；驅動由微軟簽署"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:YC-Chen/g2pW",
+   "name": "g2pW",
+   "version": "fb4784f7dce8466a53dd4f3552f5a4c5b657b90c",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "699f3c1fd7fb0e2c2d49ed2486826fd5bff233fee7759350a91c3b49aedc4ed2"
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/YC-Chen/g2pW/resolve/fb4784f7dce8466a53dd4f3552f5a4c5b657b90c/G2PWModel-v2-onnx.zip"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server、client（朗讀）"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "data:moedict",
+   "name": "重編國語辭典修訂本（g0v/moedict-data）",
+   "version": "a6dc997417507eb510fc29822bc514de2c92728c",
+   "licenses": [
+    {
+     "license": {
+      "name": "CC BY-ND 3.0 TW"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://raw.githubusercontent.com/g0v/moedict-data/a6dc997417507eb510fc29822bc514de2c92728c/dict-revised.json.xz"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server、client（朗讀）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "著作權屬教育部；安裝時只轉成詞→讀音對照"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "pkg:github/mtkresearch/BreezyVoice@d592c9d3e8927a0f53f68616387060dcd32a05ea",
+   "name": "BreezyVoice",
+   "version": "d592c9d3e8927a0f53f68616387060dcd32a05ea",
+   "purl": "pkg:github/mtkresearch/BreezyVoice@d592c9d3e8927a0f53f68616387060dcd32a05ea",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://codeload.github.com/mtkresearch/BreezyVoice/tar.gz/d592c9d3e8927a0f53f68616387060dcd32a05ea"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server（選用）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:Systran/faster-whisper-small",
+   "name": "faster-whisper-small",
+   "group": "Systran",
+   "purl": "pkg:huggingface/Systran/faster-whisper-small",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/Systran/faster-whisper-small"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Whisper（OpenAI）CTranslate2 轉換版；base／medium／large-v3 同一系列"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+   "name": "faster-whisper-large-v3-turbo",
+   "group": "mobiuslabsgmbh",
+   "purl": "pkg:huggingface/mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Whisper large-v3-turbo（faster-whisper 內建對照）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:ggerganov/whisper.cpp",
+   "name": "whisper.cpp",
+   "group": "ggerganov",
+   "purl": "pkg:huggingface/ggerganov/whisper.cpp",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（macOS／Windows 即時字幕）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "ggml-*.bin"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:mlx-community/whisper-large-v3-turbo",
+   "name": "whisper-large-v3-turbo",
+   "group": "mlx-community",
+   "purl": "pkg:huggingface/mlx-community/whisper-large-v3-turbo",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/mlx-community/whisper-large-v3-turbo"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（Apple Silicon）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:openbmb/VoxCPM2",
+   "name": "VoxCPM2",
+   "group": "openbmb",
+   "version": "32279effe8c19989596f05d353d1447f51d9e915",
+   "purl": "pkg:huggingface/openbmb/VoxCPM2@32279effe8c19989596f05d353d1447f51d9e915",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/openbmb/VoxCPM2"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server、windows-nvidia"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 朗讀／口譯"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:mlx-community/VoxCPM2-8bit",
+   "name": "VoxCPM2-8bit",
+   "group": "mlx-community",
+   "purl": "pkg:huggingface/mlx-community/VoxCPM2-8bit",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/mlx-community/VoxCPM2-8bit"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（Apple Silicon）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "VoxCPM2 MLX 8bit"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:MediaTek-Research/BreezyVoice-300M",
+   "name": "BreezyVoice-300M",
+   "group": "MediaTek-Research",
+   "version": "e33b502e0ac21c16b0ee0d00df66ac3fa737393d",
+   "purl": "pkg:huggingface/MediaTek-Research/BreezyVoice-300M@e33b502e0ac21c16b0ee0d00df66ac3fa737393d",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/MediaTek-Research/BreezyVoice-300M"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server（選用）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:nvidia/Nemotron-3-Diarization",
+   "name": "Nemotron-3-Diarization",
+   "group": "nvidia",
+   "purl": "pkg:huggingface/nvidia/Nemotron-3-Diarization",
+   "licenses": [
+    {
+     "license": {
+      "name": "OpenMDW-1.1"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "講者辨識預設"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:JustFrederik/nllb-200-distilled-600M-ct2-int8",
+   "name": "nllb-200-distilled-600M-ct2-int8",
+   "group": "JustFrederik",
+   "purl": "pkg:huggingface/JustFrederik/nllb-200-distilled-600M-ct2-int8",
+   "licenses": [
+    {
+     "license": {
+      "id": "CC-BY-NC-4.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "NLLB 600M（Meta）轉換版；僅限非商業用途"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:paulpengtw/faster-whisper-Breeze-ASR-26",
+   "name": "faster-whisper-Breeze-ASR-26",
+   "group": "paulpengtw",
+   "purl": "pkg:huggingface/paulpengtw/faster-whisper-Breeze-ASR-26",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/paulpengtw/faster-whisper-Breeze-ASR-26"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（CUDA）,gpu-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Breeze-ASR-26（MediaTek Research）台語"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:doggy8088/Breeze-ASR-26-MLX-4bit",
+   "name": "Breeze-ASR-26-MLX-4bit",
+   "group": "doggy8088",
+   "purl": "pkg:huggingface/doggy8088/Breeze-ASR-26-MLX-4bit",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/doggy8088/Breeze-ASR-26-MLX-4bit"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（mlx）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Breeze-ASR-26 轉換版"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:WizardForest/faster-whisper-Breeze-ASR-26-int8",
+   "name": "faster-whisper-Breeze-ASR-26-int8",
+   "group": "WizardForest",
+   "purl": "pkg:huggingface/WizardForest/faster-whisper-Breeze-ASR-26-int8",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/WizardForest/faster-whisper-Breeze-ASR-26-int8"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（fw_int8）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Breeze-ASR-26 轉換版"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:mlx-community/Qwen3-ASR-0.6B-8bit",
+   "name": "Qwen3-ASR-0.6B-8bit",
+   "group": "mlx-community",
+   "purl": "pkg:huggingface/mlx-community/Qwen3-ASR-0.6B-8bit",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/mlx-community/Qwen3-ASR-0.6B-8bit"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（mlx，實驗）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:mlx-community/Qwen3-ForcedAligner-0.6B-8bit",
+   "name": "Qwen3-ForcedAligner-0.6B-8bit",
+   "group": "mlx-community",
+   "purl": "pkg:huggingface/mlx-community/Qwen3-ForcedAligner-0.6B-8bit",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/mlx-community/Qwen3-ForcedAligner-0.6B-8bit"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（mlx，實驗）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:Qwen/Qwen3-ASR-0.6B-hf",
+   "name": "Qwen3-ASR-0.6B-hf",
+   "group": "Qwen",
+   "purl": "pkg:huggingface/Qwen/Qwen3-ASR-0.6B-hf",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（hf，實驗）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:Qwen/Qwen3-ForcedAligner-0.6B-hf",
+   "name": "Qwen3-ForcedAligner-0.6B-hf",
+   "group": "Qwen",
+   "purl": "pkg:huggingface/Qwen/Qwen3-ForcedAligner-0.6B-hf",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B-hf"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（hf，實驗）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:Qwen/Qwen3-ASR-0.6B",
+   "name": "Qwen3-ASR-0.6B",
+   "group": "Qwen",
+   "purl": "pkg:huggingface/Qwen/Qwen3-ASR-0.6B",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server（實驗）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "hf:Qwen/Qwen3-ForcedAligner-0.6B",
+   "name": "Qwen3-ForcedAligner-0.6B",
+   "group": "Qwen",
+   "purl": "pkg:huggingface/Qwen/Qwen3-ForcedAligner-0.6B",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server（實驗）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model:moonshine",
+   "name": "moonshine",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（選用）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "由 moonshine-voice 套件下載（英文與串流模型）"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "model:argos-en-zh",
+   "name": "argos-translate en_zh",
+   "licenses": [
+    {
+     "license": {
+      "id": "CC-BY-4.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Argos 套件索引的英翻中模型（源自 OPUS-MT）"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:pip",
+   "name": "pip",
+   "purl": "pkg:pypi/pip",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=26.2.2"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "安全性：emSign 中間憑證外洩（GHSA-6q48-6c7w-9gw2）"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:certifi",
+   "name": "certifi",
+   "purl": "pkg:pypi/certifi",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=2026.10.19"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "同上"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:setuptools",
+   "name": "setuptools",
+   "purl": "pkg:pypi/setuptools",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "<81"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "保留 pkg_resources"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:wheel",
+   "name": "wheel",
+   "purl": "pkg:pypi/wheel",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "linux"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:numpy",
+   "name": "numpy",
+   "purl": "pkg:pypi/numpy",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:ctranslate2",
+   "name": "ctranslate2",
+   "purl": "pkg:pypi/ctranslate2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "語音辨識加速引擎；Intel Mac 固定 4.3.1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:sentencepiece",
+   "name": "sentencepiece",
+   "purl": "pkg:pypi/sentencepiece",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:faster-whisper",
+   "name": "faster-whisper",
+   "purl": "pkg:pypi/faster-whisper",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "語音辨識"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:opencc-python-reimplemented",
+   "name": "opencc-python-reimplemented",
+   "purl": "pkg:pypi/opencc-python-reimplemented",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "簡繁轉換"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:sounddevice",
+   "name": "sounddevice",
+   "purl": "pkg:pypi/sounddevice",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "音訊擷取"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:resemblyzer",
+   "name": "resemblyzer",
+   "purl": "pkg:pypi/resemblyzer",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "講者辨識（現行方法）；Windows 以 --no-deps 安裝"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:spectralcluster",
+   "name": "spectralcluster",
+   "purl": "pkg:pypi/spectralcluster",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "講者辨識（現行方法）"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:noisereduce",
+   "name": "noisereduce",
+   "purl": "pkg:pypi/noisereduce",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "背景降噪"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:scipy",
+   "name": "scipy",
+   "purl": "pkg:pypi/scipy",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "windows"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:librosa",
+   "name": "librosa",
+   "purl": "pkg:pypi/librosa",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "windows"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:llvmlite",
+   "name": "llvmlite",
+   "purl": "pkg:pypi/llvmlite",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos,linux"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "librosa → numba 的預建版本"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:numba",
+   "name": "numba",
+   "purl": "pkg:pypi/numba",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos,linux"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "同上"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:webrtcvad-wheels",
+   "name": "webrtcvad-wheels",
+   "purl": "pkg:pypi/webrtcvad-wheels",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "windows"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:PyAudioWPatch",
+   "name": "PyAudioWPatch",
+   "purl": "pkg:pypi/pyaudiowpatch",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "windows"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "WASAPI 系統音訊擷取"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:fastapi",
+   "name": "fastapi",
+   "purl": "pkg:pypi/fastapi",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "WebUI"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:uvicorn",
+   "name": "uvicorn",
+   "purl": "pkg:pypi/uvicorn",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "WebUI"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:websockets",
+   "name": "websockets",
+   "purl": "pkg:pypi/websockets",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "WebUI"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:python-multipart",
+   "name": "python-multipart",
+   "purl": "pkg:pypi/python-multipart",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "WebUI 上傳"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:PyQt6",
+   "name": "PyQt6",
+   "purl": "pkg:pypi/pyqt6",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos,windows,linux-desktop"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "懸浮字幕"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:huggingface_hub",
+   "name": "huggingface_hub",
+   "purl": "pkg:pypi/huggingface-hub",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "模型下載"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:argostranslate",
+   "name": "argostranslate",
+   "purl": "pkg:pypi/argostranslate",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "離線翻譯備援"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:moonshine-voice",
+   "name": "moonshine-voice",
+   "purl": "pkg:pypi/moonshine-voice",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "英文串流辨識（選用）"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:mlx-whisper",
+   "name": "mlx-whisper",
+   "purl": "pkg:pypi/mlx-whisper",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos-apple-silicon"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:mlx-audio",
+   "name": "mlx-audio",
+   "purl": "pkg:pypi/mlx-audio",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos-apple-silicon"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=0.5.6"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Qwen3-ASR 本機、朗讀"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:soynlp",
+   "name": "soynlp",
+   "purl": "pkg:pypi/soynlp",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos-apple-silicon,windows,linux"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Qwen3-ASR 本機"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:transformers",
+   "name": "transformers",
+   "purl": "pkg:pypi/transformers",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=5.18"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "Nemotron 講者辨識、Qwen3-ASR 本機"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:torch",
+   "name": "torch",
+   "purl": "pkg:pypi/torch",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "講者辨識、降噪；Windows／Linux 依顯示卡選 CUDA 或 CPU 版"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:nvidia-cublas-cu12",
+   "name": "nvidia-cublas-cu12",
+   "purl": "pkg:pypi/nvidia-cublas-cu12",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "windows-nvidia"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "CTranslate2 用顯示卡"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:jsonschema",
+   "name": "jsonschema",
+   "purl": "pkg:pypi/jsonschema",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "linux-server"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "REST API"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:g2pw",
+   "name": "g2pw",
+   "purl": "pkg:pypi/g2pw",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos-apple-silicon"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "==0.1.1"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "朗讀念法"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:pypinyin",
+   "name": "pypinyin",
+   "purl": "pkg:pypi/pypinyin",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos-apple-silicon"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "==0.55.0"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "朗讀念法"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:client:requests",
+   "name": "requests",
+   "purl": "pkg:pypi/requests",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client"
+    },
+    {
+     "name": "jtlw:platforms",
+     "value": "macos-apple-silicon"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "g2pw 用到但沒宣告"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:setuptools",
+   "name": "setuptools",
+   "purl": "pkg:pypi/setuptools",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "<81"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:wheel",
+   "name": "wheel",
+   "purl": "pkg:pypi/wheel",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:torch",
+   "name": "torch",
+   "purl": "pkg:pypi/torch",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:ctranslate2",
+   "name": "ctranslate2",
+   "purl": "pkg:pypi/ctranslate2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:faster-whisper",
+   "name": "faster-whisper",
+   "purl": "pkg:pypi/faster-whisper",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:fastapi",
+   "name": "fastapi",
+   "purl": "pkg:pypi/fastapi",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:uvicorn",
+   "name": "uvicorn",
+   "purl": "pkg:pypi/uvicorn",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:python-multipart",
+   "name": "python-multipart",
+   "purl": "pkg:pypi/python-multipart",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:resemblyzer",
+   "name": "resemblyzer",
+   "purl": "pkg:pypi/resemblyzer",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:spectralcluster",
+   "name": "spectralcluster",
+   "purl": "pkg:pypi/spectralcluster",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:transformers",
+   "name": "transformers",
+   "purl": "pkg:pypi/transformers",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=5.18"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:openai-whisper",
+   "name": "openai-whisper",
+   "purl": "pkg:pypi/openai-whisper",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:pip",
+   "name": "pip",
+   "purl": "pkg:pypi/pip",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=26.2.2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server:certifi",
+   "name": "certifi",
+   "purl": "pkg:pypi/certifi",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": ">=2026.10.19"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server-qwen:qwen-asr[vllm]",
+   "name": "qwen-asr[vllm]",
+   "purl": "pkg:pypi/qwen-asr",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server-qwen（手動，實驗）"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "==0.0.6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server-qwen:torch",
+   "name": "torch",
+   "purl": "pkg:pypi/torch",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server-qwen（手動，實驗）"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "==2.9.1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server-qwen:torchaudio",
+   "name": "torchaudio",
+   "purl": "pkg:pypi/torchaudio",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server-qwen（手動，實驗）"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "==2.9.1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:gpu-server-qwen:numpy",
+   "name": "numpy",
+   "purl": "pkg:pypi/numpy",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server-qwen（手動，實驗）"
+    },
+    {
+     "name": "jtlw:requirement",
+     "value": "<2.3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:voxcpm",
+   "name": "voxcpm",
+   "version": "2.0.3",
+   "purl": "pkg:pypi/voxcpm@2.0.3",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:transformers",
+   "name": "transformers",
+   "version": "5.19.0",
+   "purl": "pkg:pypi/transformers@5.19.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:huggingface-hub",
+   "name": "huggingface-hub",
+   "version": "1.33.0",
+   "purl": "pkg:pypi/huggingface-hub@1.33.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:tokenizers",
+   "name": "tokenizers",
+   "version": "0.23.2",
+   "purl": "pkg:pypi/tokenizers@0.23.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:safetensors",
+   "name": "safetensors",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/safetensors@0.8.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:numpy",
+   "name": "numpy",
+   "version": "2.5.3",
+   "purl": "pkg:pypi/numpy@2.5.3",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:librosa",
+   "name": "librosa",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/librosa@1.0.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:soundfile",
+   "name": "soundfile",
+   "version": "0.14.0",
+   "purl": "pkg:pypi/soundfile@0.14.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:einops",
+   "name": "einops",
+   "version": "0.8.2",
+   "purl": "pkg:pypi/einops@0.8.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:pydantic",
+   "name": "pydantic",
+   "version": "2.13.5",
+   "purl": "pkg:pypi/pydantic@2.13.5",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:simplejson",
+   "name": "simplejson",
+   "version": "4.2.0",
+   "purl": "pkg:pypi/simplejson@4.2.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:tqdm",
+   "name": "tqdm",
+   "version": "4.70.1",
+   "purl": "pkg:pypi/tqdm@4.70.1",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:onnxruntime",
+   "name": "onnxruntime",
+   "version": "1.30.0",
+   "purl": "pkg:pypi/onnxruntime@1.30.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:g2pw",
+   "name": "g2pw",
+   "version": "0.1.1",
+   "purl": "pkg:pypi/g2pw@0.1.1",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:pypinyin",
+   "name": "pypinyin",
+   "version": "0.55.0",
+   "purl": "pkg:pypi/pypinyin@0.55.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:opencc-python-reimplemented",
+   "name": "opencc-python-reimplemented",
+   "version": "0.1.7",
+   "purl": "pkg:pypi/opencc-python-reimplemented@0.1.7",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:requests",
+   "name": "requests",
+   "purl": "pkg:pypi/requests",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:torch",
+   "name": "torch",
+   "version": "2.11.0",
+   "purl": "pkg:pypi/torch@2.11.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-tts:torchaudio",
+   "name": "torchaudio",
+   "version": "2.11.0",
+   "purl": "pkg:pypi/torchaudio@2.11.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-tts、windows-nvidia"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:conformer",
+   "name": "conformer",
+   "version": "0.3.2",
+   "purl": "pkg:pypi/conformer@0.3.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:diffusers",
+   "name": "diffusers",
+   "version": "0.41.0",
+   "purl": "pkg:pypi/diffusers@0.41.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:hydra-core",
+   "name": "hydra-core",
+   "version": "1.3.2",
+   "purl": "pkg:pypi/hydra-core@1.3.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:HyperPyYAML",
+   "name": "HyperPyYAML",
+   "version": "1.2.2",
+   "purl": "pkg:pypi/hyperpyyaml@1.2.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:ruamel.yaml",
+   "name": "ruamel.yaml",
+   "version": "0.17.40",
+   "purl": "pkg:pypi/ruamel.yaml@0.17.40",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:omegaconf",
+   "name": "omegaconf",
+   "version": "2.3.0",
+   "purl": "pkg:pypi/omegaconf@2.3.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:lightning",
+   "name": "lightning",
+   "version": "2.6.6",
+   "purl": "pkg:pypi/lightning@2.6.6",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:inflect",
+   "name": "inflect",
+   "version": "7.5.0",
+   "purl": "pkg:pypi/inflect@7.5.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:einops",
+   "name": "einops",
+   "version": "0.8.2",
+   "purl": "pkg:pypi/einops@0.8.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:wetext",
+   "name": "wetext",
+   "version": "0.1.8",
+   "purl": "pkg:pypi/wetext@0.1.8",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:openai-whisper",
+   "name": "openai-whisper",
+   "version": "20250625",
+   "purl": "pkg:pypi/openai-whisper@20250625",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:tiktoken",
+   "name": "tiktoken",
+   "version": "0.14.0",
+   "purl": "pkg:pypi/tiktoken@0.14.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:numba",
+   "name": "numba",
+   "version": "0.68.0",
+   "purl": "pkg:pypi/numba@0.68.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:matplotlib",
+   "name": "matplotlib",
+   "version": "3.11.2",
+   "purl": "pkg:pypi/matplotlib@3.11.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:gdown",
+   "name": "gdown",
+   "version": "6.4.2",
+   "purl": "pkg:pypi/gdown@6.4.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:wget",
+   "name": "wget",
+   "version": "3.2",
+   "purl": "pkg:pypi/wget@3.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:pyarrow",
+   "name": "pyarrow",
+   "version": "26.0.0",
+   "purl": "pkg:pypi/pyarrow@26.0.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:transformers",
+   "name": "transformers",
+   "version": "5.19.0",
+   "purl": "pkg:pypi/transformers@5.19.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:huggingface-hub",
+   "name": "huggingface-hub",
+   "version": "1.33.0",
+   "purl": "pkg:pypi/huggingface-hub@1.33.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:tokenizers",
+   "name": "tokenizers",
+   "version": "0.23.2",
+   "purl": "pkg:pypi/tokenizers@0.23.2",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:safetensors",
+   "name": "safetensors",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/safetensors@0.8.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:numpy",
+   "name": "numpy",
+   "version": "2.5.3",
+   "purl": "pkg:pypi/numpy@2.5.3",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:scipy",
+   "name": "scipy",
+   "version": "1.18.1",
+   "purl": "pkg:pypi/scipy@1.18.1",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:librosa",
+   "name": "librosa",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/librosa@1.0.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:soundfile",
+   "name": "soundfile",
+   "version": "0.14.0",
+   "purl": "pkg:pypi/soundfile@0.14.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:onnxruntime",
+   "name": "onnxruntime",
+   "version": "1.30.0",
+   "purl": "pkg:pypi/onnxruntime@1.30.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:g2pw",
+   "name": "g2pw",
+   "version": "0.1.1",
+   "purl": "pkg:pypi/g2pw@0.1.1",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:pypinyin",
+   "name": "pypinyin",
+   "version": "0.55.0",
+   "purl": "pkg:pypi/pypinyin@0.55.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:opencc-python-reimplemented",
+   "name": "opencc-python-reimplemented",
+   "version": "0.1.7",
+   "purl": "pkg:pypi/opencc-python-reimplemented@0.1.7",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:tqdm",
+   "name": "tqdm",
+   "version": "4.70.1",
+   "purl": "pkg:pypi/tqdm@4.70.1",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:requests",
+   "name": "requests",
+   "purl": "pkg:pypi/requests",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:torch",
+   "name": "torch",
+   "version": "2.11.0",
+   "purl": "pkg:pypi/torch@2.11.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pypi:venv-breezy:torchaudio",
+   "name": "torchaudio",
+   "version": "2.11.0",
+   "purl": "pkg:pypi/torchaudio@2.11.0",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server venv-breezy"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:Python",
+   "name": "Python",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "3.12 建議；Windows 由使用者從 python.org 安裝"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:FFmpeg",
+   "name": "FFmpeg",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "all"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "macOS Homebrew、Linux apt、Windows winget"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:whisper.cpp",
+   "name": "whisper.cpp",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（macOS／Windows）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "安裝時 git clone 最新版並從原始碼編譯"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:SDL2",
+   "name": "SDL2",
+   "licenses": [
+    {
+     "license": {
+      "id": "Zlib"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（macOS）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "whisper-stream 用；Homebrew，可能是 sdl2-compat"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:CTranslate2（原始碼編譯）",
+   "name": "CTranslate2（原始碼編譯）",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "gpu-server（ARM64＋CUDA）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "git clone 最新版編譯"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:Microsoft Visual C++ Redistributable",
+   "name": "Microsoft Visual C++ Redistributable",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（Windows）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "微軟 vc_redist，簽章 Microsoft Corporation"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:Visual Studio Build Tools",
+   "name": "Visual Studio Build Tools",
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（Windows）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "編譯 whisper.cpp"
+    }
+   ]
+  },
+  {
+   "type": "application",
+   "bom-ref": "tool:BlackHole 2ch",
+   "name": "BlackHole 2ch",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0（原始碼）"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "install-time"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（macOS 念給對方聽，使用者自行安裝）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "原始碼 GPL-3.0；官方編譯版與安裝程式權利保留"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "github:SDL2-windows",
+   "name": "SDL2",
+   "version": "2.30.10",
+   "purl": "pkg:github/libsdl-org/SDL@release-2.30.10",
+   "licenses": [
+    {
+     "license": {
+      "id": "Zlib"
+     }
+    }
+   ],
+   "externalReferences": [
+    {
+     "type": "distribution",
+     "url": "https://github.com/libsdl-org/SDL/releases/download/release-2.30.10/SDL2-devel-2.30.10-VC.zip"
+    }
+   ],
+   "properties": [
+    {
+     "name": "jtlw:pinning",
+     "value": "pinned"
+    },
+    {
+     "name": "jtlw:scope",
+     "value": "client（Windows）"
+    },
+    {
+     "name": "jtlw:note",
+     "value": "whisper-stream 用（SDL2-devel VC 版）"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
+   "dependsOn": [
+    "bundled:jtdt_meeting",
+    "bundled:voice:b00000000001",
+    "bundled:voice:b00000000002",
+    "bundled:voice:b00000000003",
+    "bundled:voice:b00000000004",
+    "bundled:voice:b00000000005",
+    "bundled:voice:b00000000006",
+    "bundled:voice:b00000000007",
+    "bundled:voice:b00000000008",
+    "bundled:voice:b00000000009",
+    "bundled:voice:b00000000010",
+    "pkg:github/vadimgrn/usbip-win2@v.0.9.8.1",
+    "hf:YC-Chen/g2pW",
+    "data:moedict",
+    "pkg:github/mtkresearch/BreezyVoice@d592c9d3e8927a0f53f68616387060dcd32a05ea",
+    "hf:Systran/faster-whisper-small",
+    "hf:mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+    "hf:ggerganov/whisper.cpp",
+    "hf:mlx-community/whisper-large-v3-turbo",
+    "hf:openbmb/VoxCPM2",
+    "hf:mlx-community/VoxCPM2-8bit",
+    "hf:MediaTek-Research/BreezyVoice-300M",
+    "hf:nvidia/Nemotron-3-Diarization",
+    "hf:JustFrederik/nllb-200-distilled-600M-ct2-int8",
+    "hf:paulpengtw/faster-whisper-Breeze-ASR-26",
+    "hf:doggy8088/Breeze-ASR-26-MLX-4bit",
+    "hf:WizardForest/faster-whisper-Breeze-ASR-26-int8",
+    "hf:mlx-community/Qwen3-ASR-0.6B-8bit",
+    "hf:mlx-community/Qwen3-ForcedAligner-0.6B-8bit",
+    "hf:Qwen/Qwen3-ASR-0.6B-hf",
+    "hf:Qwen/Qwen3-ForcedAligner-0.6B-hf",
+    "hf:Qwen/Qwen3-ASR-0.6B",
+    "hf:Qwen/Qwen3-ForcedAligner-0.6B",
+    "model:moonshine",
+    "model:argos-en-zh",
+    "pypi:client:pip",
+    "pypi:client:certifi",
+    "pypi:client:setuptools",
+    "pypi:client:wheel",
+    "pypi:client:numpy",
+    "pypi:client:ctranslate2",
+    "pypi:client:sentencepiece",
+    "pypi:client:faster-whisper",
+    "pypi:client:opencc-python-reimplemented",
+    "pypi:client:sounddevice",
+    "pypi:client:resemblyzer",
+    "pypi:client:spectralcluster",
+    "pypi:client:noisereduce",
+    "pypi:client:scipy",
+    "pypi:client:librosa",
+    "pypi:client:llvmlite",
+    "pypi:client:numba",
+    "pypi:client:webrtcvad-wheels",
+    "pypi:client:PyAudioWPatch",
+    "pypi:client:fastapi",
+    "pypi:client:uvicorn",
+    "pypi:client:websockets",
+    "pypi:client:python-multipart",
+    "pypi:client:PyQt6",
+    "pypi:client:huggingface_hub",
+    "pypi:client:argostranslate",
+    "pypi:client:moonshine-voice",
+    "pypi:client:mlx-whisper",
+    "pypi:client:mlx-audio",
+    "pypi:client:soynlp",
+    "pypi:client:transformers",
+    "pypi:client:torch",
+    "pypi:client:nvidia-cublas-cu12",
+    "pypi:client:jsonschema",
+    "pypi:client:g2pw",
+    "pypi:client:pypinyin",
+    "pypi:client:requests",
+    "pypi:gpu-server:setuptools",
+    "pypi:gpu-server:wheel",
+    "pypi:gpu-server:torch",
+    "pypi:gpu-server:ctranslate2",
+    "pypi:gpu-server:faster-whisper",
+    "pypi:gpu-server:fastapi",
+    "pypi:gpu-server:uvicorn",
+    "pypi:gpu-server:python-multipart",
+    "pypi:gpu-server:resemblyzer",
+    "pypi:gpu-server:spectralcluster",
+    "pypi:gpu-server:transformers",
+    "pypi:gpu-server:openai-whisper",
+    "pypi:gpu-server:pip",
+    "pypi:gpu-server:certifi",
+    "pypi:gpu-server-qwen:qwen-asr[vllm]",
+    "pypi:gpu-server-qwen:torch",
+    "pypi:gpu-server-qwen:torchaudio",
+    "pypi:gpu-server-qwen:numpy",
+    "pypi:venv-tts:voxcpm",
+    "pypi:venv-tts:transformers",
+    "pypi:venv-tts:huggingface-hub",
+    "pypi:venv-tts:tokenizers",
+    "pypi:venv-tts:safetensors",
+    "pypi:venv-tts:numpy",
+    "pypi:venv-tts:librosa",
+    "pypi:venv-tts:soundfile",
+    "pypi:venv-tts:einops",
+    "pypi:venv-tts:pydantic",
+    "pypi:venv-tts:simplejson",
+    "pypi:venv-tts:tqdm",
+    "pypi:venv-tts:onnxruntime",
+    "pypi:venv-tts:g2pw",
+    "pypi:venv-tts:pypinyin",
+    "pypi:venv-tts:opencc-python-reimplemented",
+    "pypi:venv-tts:requests",
+    "pypi:venv-tts:torch",
+    "pypi:venv-tts:torchaudio",
+    "pypi:venv-breezy:conformer",
+    "pypi:venv-breezy:diffusers",
+    "pypi:venv-breezy:hydra-core",
+    "pypi:venv-breezy:HyperPyYAML",
+    "pypi:venv-breezy:ruamel.yaml",
+    "pypi:venv-breezy:omegaconf",
+    "pypi:venv-breezy:lightning",
+    "pypi:venv-breezy:inflect",
+    "pypi:venv-breezy:einops",
+    "pypi:venv-breezy:wetext",
+    "pypi:venv-breezy:openai-whisper",
+    "pypi:venv-breezy:tiktoken",
+    "pypi:venv-breezy:numba",
+    "pypi:venv-breezy:matplotlib",
+    "pypi:venv-breezy:gdown",
+    "pypi:venv-breezy:wget",
+    "pypi:venv-breezy:pyarrow",
+    "pypi:venv-breezy:transformers",
+    "pypi:venv-breezy:huggingface-hub",
+    "pypi:venv-breezy:tokenizers",
+    "pypi:venv-breezy:safetensors",
+    "pypi:venv-breezy:numpy",
+    "pypi:venv-breezy:scipy",
+    "pypi:venv-breezy:librosa",
+    "pypi:venv-breezy:soundfile",
+    "pypi:venv-breezy:onnxruntime",
+    "pypi:venv-breezy:g2pw",
+    "pypi:venv-breezy:pypinyin",
+    "pypi:venv-breezy:opencc-python-reimplemented",
+    "pypi:venv-breezy:tqdm",
+    "pypi:venv-breezy:requests",
+    "pypi:venv-breezy:torch",
+    "pypi:venv-breezy:torchaudio",
+    "tool:Python",
+    "tool:FFmpeg",
+    "tool:whisper.cpp",
+    "tool:SDL2",
+    "tool:CTranslate2（原始碼編譯）",
+    "tool:Microsoft Visual C++ Redistributable",
+    "tool:Visual Studio Build Tools",
+    "tool:BlackHole 2ch",
+    "github:SDL2-windows"
+   ]
+  }
+ ]
+}

@@ -2748,7 +2748,7 @@ ASR_ENGINES = [
     ("moonshine", "Moonshine", "真串流，低延遲，僅英文"),
 ]
 
-APP_VERSION = "2.34.1"
+APP_VERSION = "2.35.0"
 
 # faster-whisper 離線辨識參數（含長音檔幻覺防護）— 標準模式
 # - condition_on_previous_text=False：切斷上一段 prompt 傳染，避免一個短句卡住後幻覺自我強化
@@ -5544,6 +5544,29 @@ def _live_output_line(line, write_lock):
 # 不支援思考模式的模型（Ollama 對 think 參數回 400）。記起來，避免每次呼叫都白送一次請求
 _NO_THINK_MODELS = set()
 
+# 每次請求最多產生幾個詞元（v2.35.0）：以前沒設，2026-10-27 GPU 伺服器上一個 gemma4 請求一路產生到 13 萬詞元的上限、
+# 共用的 Ollama 卡了約 50 分鐘。我們的請求（翻譯、校正、摘要、會議分析）輸出都不會比提示詞長，
+# 所以上限＝提示詞字數＋512，最少 1024、最多 16384；開著思考模式的另外多給 8192
+_LLM_OUT_MIN = 1024
+_LLM_OUT_MAX = 16384
+_LLM_OUT_THINK = 8192
+_LLM_TRUNC_NOTE = {"t": 0.0}
+
+
+def _llm_out_cap(prompt, think=False):
+    n = max(_LLM_OUT_MIN, min(_LLM_OUT_MAX, len(prompt) + 512))
+    return n + (_LLM_OUT_THINK if think is not False else 0)
+
+
+def _note_llm_truncated(model, cap):
+    """輸出到上限被截斷：60 秒最多說一次（結果可能不完整，但不讓它一直佔著 LLM 伺服器）"""
+    now = time.monotonic()
+    if now - _LLM_TRUNC_NOTE["t"] < 60:
+        return
+    _LLM_TRUNC_NOTE["t"] = now
+    print(f"  {C_HIGHLIGHT}[警告] 模型 {model} 的輸出到達上限 {cap} 詞元就停了，這次的結果可能不完整{RESET}",
+          file=sys.stderr)
+
 
 def _llm_generate(prompt, model, host, port, server_type, stream=False,
                   timeout=30, spinner=None, live_output=False, think=None,
@@ -5552,6 +5575,7 @@ def _llm_generate(prompt, model, host, port, server_type, stream=False,
     think: True=啟用思考模式, False=關閉思考模式, None=不指定（由模型預設）
     on_line: 串流模式下每收到完整一行時呼叫 on_line(line_text)"""
     write_lock = getattr(spinner, '_lock', None)
+    cap = _llm_out_cap(prompt, think)
 
     if server_type == "openai":
         url = _llm_url(host, port, "/v1/chat/completions")
@@ -5559,6 +5583,7 @@ def _llm_generate(prompt, model, host, port, server_type, stream=False,
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
             "stream": stream,
+            "max_tokens": cap,
         }
         # OpenAI 相容：部分伺服器支援 chat_template_kwargs 關閉思考（Qwen3 等）；
         # Ollama 的 /v1 端點不吃這個，gemma4 要用 reasoning_effort="none" 才關得掉
@@ -5572,6 +5597,7 @@ def _llm_generate(prompt, model, host, port, server_type, stream=False,
             "model": model,
             "prompt": prompt,
             "stream": stream,
+            "options": {"num_predict": cap},
         }
         # Ollama：think 必須放頂層，放進 options 會被當成未知欄位忽略
         if think is not None and (model, host, port) not in _NO_THINK_MODELS:
@@ -5606,8 +5632,12 @@ def _llm_generate(prompt, model, host, port, server_type, stream=False,
         with _open() as resp:
             result = json.loads(resp.read())
             if server_type == "openai":
+                if (result.get("choices") or [{}])[0].get("finish_reason") == "length":
+                    _note_llm_truncated(model, cap)
                 return result["choices"][0]["message"]["content"].strip()
             else:
+                if result.get("done_reason") == "length":
+                    _note_llm_truncated(model, cap)
                 return result["response"].strip()
 
     # 串流模式
@@ -5649,6 +5679,8 @@ def _llm_generate(prompt, model, host, port, server_type, stream=False,
                                 on_line(out_line)
                 # 檢查 finish_reason
                 if choices[0].get("finish_reason"):
+                    if choices[0]["finish_reason"] == "length":
+                        _note_llm_truncated(model, cap)
                     break
         else:
             # Ollama NDJSON 格式
@@ -5675,6 +5707,8 @@ def _llm_generate(prompt, model, host, port, server_type, stream=False,
                             if on_line:
                                 on_line(out_line)
                 if chunk.get("done", False):
+                    if chunk.get("done_reason") == "length":
+                        _note_llm_truncated(model, cap)
                     break
     # 輸出殘餘緩衝
     if line_buf.strip():
@@ -14850,6 +14884,10 @@ def _ffprobe_info(input_path):
         return None
 
 
+# 轉檔多久沒有進展就停掉（ffmpeg 卡住時不要永遠等下去，例如網路磁碟斷線）
+_CONVERT_STALL_SEC = 180
+
+
 def _convert_to_wav(input_path, source_label="來源"):
     """將音訊檔轉換為 16kHz mono WAV（如果已是 wav 則直接回傳）"""
     if input_path.lower().endswith(".wav"):
@@ -14892,6 +14930,35 @@ def _convert_to_wav(input_path, source_label="來源"):
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                encoding="utf-8", errors="replace", **_SUBPROCESS_FLAGS)
 
+        # stderr 要一直讀（GitHub issue #8）：來源有壞封包時 ffmpeg 每個封包印一行錯誤，
+        # 不讀的話管線塞滿（Windows 約 4 KB、Linux 64 KB），ffmpeg 卡在寫入、永遠轉不完。只留最後幾行給錯誤訊息
+        err_tail = deque(maxlen=20)
+
+        def _drain_err():
+            try:
+                for _l in proc.stderr:
+                    err_tail.append(_l)
+            except (OSError, ValueError):
+                pass
+        err_thread = threading.Thread(target=_drain_err, daemon=True)
+        err_thread.start()
+
+        # 進度（out_time_us）_CONVERT_STALL_SEC 秒沒有前進就停掉 ffmpeg
+        last_move = [time.monotonic()]
+        stalled = threading.Event()
+
+        def _watch_stall():
+            while proc.poll() is None:
+                if time.monotonic() - last_move[0] > _CONVERT_STALL_SEC:
+                    stalled.set()
+                    try:
+                        proc.kill()
+                    except OSError:
+                        pass
+                    return
+                time.sleep(1)
+        threading.Thread(target=_watch_stall, daemon=True).start()
+
         t0 = time.monotonic()
         bar_width = 30
 
@@ -14902,7 +14969,10 @@ def _convert_to_wav(input_path, source_label="來源"):
                 line = line.strip()
                 if line.startswith("out_time_us="):
                     try:
-                        current_us = int(line.split("=", 1)[1])
+                        _us = int(line.split("=", 1)[1])
+                        if _us != current_us:
+                            last_move[0] = time.monotonic()
+                        current_us = _us
                     except (ValueError, IndexError):
                         pass
                 elif line == "progress=continue" or line == "progress=end":
@@ -14936,10 +15006,20 @@ def _convert_to_wav(input_path, source_label="來源"):
             sys.stdout.write("\r\x1b[2K")
             sys.stdout.flush()
 
-        if proc.returncode != 0:
-            stderr_out = proc.stderr.read()
-            print(f"  {C_HIGHLIGHT}[錯誤] ffmpeg 轉檔失敗: {stderr_out.strip()[-200:]}{RESET}",
-                  file=sys.stderr)
+        if proc.returncode != 0 or stalled.is_set():
+            err_thread.join(timeout=5)
+            stderr_out = "".join(err_tail)
+            if stalled.is_set():
+                print(f"  {C_HIGHLIGHT}[錯誤] ffmpeg 轉檔 {_CONVERT_STALL_SEC} 秒沒有進展，已停止"
+                      f"{('：' + stderr_out.strip()[-200:]) if stderr_out.strip() else ''}{RESET}",
+                      file=sys.stderr)
+            else:
+                print(f"  {C_HIGHLIGHT}[錯誤] ffmpeg 轉檔失敗: {stderr_out.strip()[-200:]}{RESET}",
+                      file=sys.stderr)
+            try:
+                os.remove(tmp_wav)                  # 轉一半的暫存檔
+            except OSError:
+                pass
             return None, False
 
         # 轉檔後的檔案大小
@@ -16675,6 +16755,46 @@ def _meeting_for_summary(transcript, model, host, port, server_type="ollama", to
     return pub, segs, measured
 
 
+def _resummarize_transcript(args):
+    """--resummarize：WebUI 編輯逐字稿之後，對那份時間逐字稿重新做摘要（同一個資料夾、摘要檔名照 summarize_log_file 的規則，
+    會蓋掉原本的摘要）。只做摘要：使用者剛改好的逐字稿不可以再被 LLM 校正"""
+    path = os.path.abspath(args.resummarize)
+    if not os.path.isfile(path):
+        print(f"{C_HIGHLIGHT}[錯誤] 找不到逐字稿：{path}{RESET}", file=sys.stderr)
+        sys.exit(1)
+    host, port = _resolve_ollama_host(args)
+    model = args.summary_model
+    print(f"\n{C_TITLE}{BOLD}▎ 重新產生摘要{RESET}")
+    print(f"  {C_DIM}逐字稿：{os.path.basename(path)}{RESET}")
+    _webui_send({"type": "progress", "stage": "載入中", "detail": f"連接 LLM 伺服器（{_llm_display(host, port)}）"})
+    server_type = _detect_llm_server(host, port)
+    if not server_type:
+        print(f"{C_HIGHLIGHT}[錯誤] 無法連接 LLM 伺服器 ({_llm_display(host, port)}){RESET}", file=sys.stderr)
+        sys.exit(1)
+    srv_label = "Ollama" if server_type == "ollama" else "OpenAI 相容"
+    try:
+        import jtlw_transcript
+        audio = jtlw_transcript.audio_of(path) or ""
+    except Exception:
+        audio = ""
+    meta = {"summary_model": model, "summary_server": f"{srv_label} @ {_llm_display(host, port)}",
+            "meeting_topic": getattr(args, "topic", None)}
+    if audio:
+        meta["input_file"] = os.path.basename(audio)
+        meta["input_format"] = os.path.splitext(audio)[1].lstrip(".").lower()
+    t0 = time.monotonic()
+    out_path, _, html_path = summarize_log_file(path, model, host, port, server_type=server_type,
+                                                topic=getattr(args, "topic", None), metadata=meta,
+                                                summary_mode="summary", audio_path=audio,
+                                                summary_rounds=getattr(args, "summary_rounds", 1) or 1)
+    if not out_path:
+        sys.exit(1)
+    print(f"  {C_OK}{BOLD}摘要已重新產生{RESET} {C_DIM}[{time.monotonic() - t0:.1f}s]{RESET}")
+    base = os.path.dirname(os.path.abspath(__file__))
+    files = [{"name": os.path.basename(p), "path": os.path.relpath(p, base)} for p in (out_path, html_path, path) if p]
+    _webui_send({"type": "output_files", "files": files, "dirs": [os.path.relpath(os.path.dirname(path), base)]})
+
+
 def summarize_log_file(input_path, model, host, port, server_type="ollama",
                        topic=None, metadata=None, summary_mode="both",
                        audio_path="", summary_rounds=1):
@@ -17046,9 +17166,9 @@ _MEETING_KIND_ORDER = ("impacts", "decisions", "actions", "risks", "questions")
 _MEETING_KIND_LABELS = {"impacts": "事件與影響", "decisions": "決議", "actions": "待辦",
                         "risks": "風險", "questions": "未決問題"}
 _MEETING_TS = r"\d{1,2}:\d{2}(?::\d{2})?"
-# jtlw 逐字稿的一行：[時間] 或 [起-迄]、雙向的 ◀／▶、[Speaker N]、[語言標籤] 文字
+# jtlw 逐字稿的一行：[時間] 或 [起-迄]、雙向的 ◀／▶、[Speaker N] 或 [Speaker N：名字]（v2.35.0 WebUI 編輯逐字稿取的名字）、[語言標籤] 文字
 _MEETING_LINE_RE = re.compile(
-    rf"^\[({_MEETING_TS})(?:-({_MEETING_TS}))?\]\s*([◀▶])?\s*(?:\[(Speaker \d+)\]\s*)?\[([^\]\s]{{1,4}})\]\s*(.+)$")
+    rf"^\[({_MEETING_TS})(?:-({_MEETING_TS}))?\]\s*([◀▶])?\s*(?:\[(Speaker \d+)(?:：([^\]]+))?\]\s*)?\[([^\]\s]{{1,4}})\]\s*(.+)$")
 _MEETING_DIRECTION = {"◀": "對方", "▶": "我方"}
 
 
@@ -17084,11 +17204,11 @@ def meeting_segments_from_log(text):
         m = _MEETING_LINE_RE.match(raw.strip())
         if not m:
             continue
-        t1, t2, direction, spk, label, body = m.groups()
+        t1, t2, direction, spk, spk_name, label, body = m.groups()
         body = body.strip()
         if not body:
             continue
-        who = spk or _MEETING_DIRECTION.get(direction or "")
+        who = (spk_name or "").strip() or spk or _MEETING_DIRECTION.get(direction or "")
         key = (t1, t2, who)
         if rows and rows[-1]["key"] == key and label not in rows[-1]["texts"]:
             rows[-1]["texts"][label] = body
@@ -17158,7 +17278,8 @@ def _meeting_ask(model, host, port, server_type="ollama", timeout=_MEETING_TIMEO
     def ask(prompt):
         if cancelled and cancelled():
             raise RuntimeError("已取消")
-        payload = {"model": model, "temperature": 0.0, "stream": False,
+        cap = _llm_out_cap(_MEETING_SYSTEM + prompt)
+        payload = {"model": model, "temperature": 0.0, "stream": False, "max_tokens": cap,
                    "messages": [{"role": "system", "content": _MEETING_SYSTEM},
                                 {"role": "user", "content": "/no_think\n\n" + prompt}]}
         if ollama:
@@ -17180,7 +17301,10 @@ def _meeting_ask(model, host, port, server_type="ollama", timeout=_MEETING_TIMEO
             payload.pop("reasoning_effort")
             state["reasoning_effort"] = False
             res = send()
-        out = (res.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+        choice = (res.get("choices") or [{}])[0]
+        if choice.get("finish_reason") == "length":
+            _note_llm_truncated(model, cap)
+        out = choice.get("message", {}).get("content") or ""
         out = re.sub(r"<think>[\s\S]*?</think>", "", out)
         out = re.sub(r"<think>[\s\S]*", "", out)
         return out.strip()
@@ -17771,8 +17895,9 @@ def _summary_to_html(summary_text, html_path, source_name="",
 
 
 def _transcript_to_html(segments_data, html_path, audio_path, audio_duration,
-                         metadata=None, summary_html_path=None):
-    """將時間逐字稿轉為互動式 HTML：波形時間軸 + 嵌入音訊 + 點擊跳轉"""
+                         metadata=None, summary_html_path=None, meta_html=None):
+    """將時間逐字稿轉為互動式 HTML：波形時間軸 + 嵌入音訊 + 點擊跳轉
+    meta_html：WebUI 編輯逐字稿後重產時沿用原本的處理資訊（jtlw_transcript.save）；段落的 speaker_name＝講者名字"""
     import html as html_mod
 
     _SPEAKER_HTML_COLORS = [
@@ -17908,9 +18033,10 @@ def _transcript_to_html(segments_data, html_path, audio_path, audio_duration,
             line_cls = "line line-dst" if is_dst else "line"
             if spk is not None:
                 color = _SPEAKER_HTML_COLORS[(spk - 1) % len(_SPEAKER_HTML_COLORS)]
+                spk_label = html_mod.escape(seg.get("speaker_name") or f"Speaker {spk}")
                 lines_html.append(
                     f'<div class="{line_cls}" style="color:{color}">'
-                    f'<span class="spk">Speaker {spk}</span> '
+                    f'<span class="spk">{spk_label}</span> '
                     f'[{label}] {text}</div>'
                 )
             else:
@@ -17981,8 +18107,9 @@ def _transcript_to_html(segments_data, html_path, audio_path, audio_duration,
             meta_lines.append(f'內容主題：{topic}')
 
     _badge = f'<span class="badge">jt-live-whisper v{APP_VERSION} 時間逐字稿</span>'
-    meta_html = '<div class="meta">' + _badge + "<br>\n  " + "<br>\n  ".join(
-        html_mod.escape(l) for l in meta_lines) + '</div>'
+    if not meta_html:
+        meta_html = '<div class="meta">' + _badge + "<br>\n  " + "<br>\n  ".join(
+            html_mod.escape(l) for l in meta_lines) + '</div>'
 
     # footer 連結（與摘要 HTML 對稱：四個檔案）
     footer_links = []
@@ -18800,6 +18927,10 @@ def parse_args():
         help="摘要模式：讀取記錄檔生成會議摘要（重點摘要、決議、待辦、風險、議題，每一條附逐字稿時間點）後離開"
              "（與 --input 合用時不需指定檔案）")
     parser.add_argument(
+        "--resummarize", metavar="FILE", default=None,
+        help="對離線處理產生的時間逐字稿重新產生摘要，寫在同一個資料夾、取代原本的摘要後離開"
+             "（WebUI 編輯逐字稿之後用；只做摘要，不再校正逐字稿）")
+    parser.add_argument(
         "--summary-model", metavar="MODEL", default=SUMMARY_DEFAULT_MODEL,
         help=f"摘要與逐字稿校正用的 LLM 模型 (預設 {SUMMARY_DEFAULT_MODEL})")
     parser.add_argument(
@@ -19247,6 +19378,11 @@ def main():
     if args.webui:
         _start_webui_sender()
         _start_webui_pause_watch()
+
+    # 重新產生摘要（WebUI 編輯逐字稿之後）：不進互動選單、不檢查音訊裝置
+    if args.resummarize:
+        _resummarize_transcript(args)
+        return
 
     # 字幕轉發、關鍵字通知（從 config.json 讀取設定）：朗讀念的是自己給的文字，不轉發、不通知
     if not tts_mode:
@@ -19754,7 +19890,7 @@ def main():
                         with open(lp, "r", encoding="utf-8") as _lf:
                             _spk_set = set()
                             for _ll in _lf:
-                                _sm = re.search(r'\[Speaker (\d+)\]', _ll)
+                                _sm = re.search(r'\[Speaker (\d+)(?:：[^\]]*)?\]', _ll)
                                 if _sm:
                                     _spk_set.add(int(_sm.group(1)))
                             if len(_spk_set) >= 2:

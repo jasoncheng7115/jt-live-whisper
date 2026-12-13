@@ -135,6 +135,7 @@
           <li><span class="zh">會議摘要的決議、待辦、風險等每一條都附<b>時間點與引用的原文</b>，可以回到逐字稿查證</span><span class="en">Every decision, action item and risk in a meeting summary cites <b>timestamps and the source text</b></span></li>
           <li><span class="zh">引用驗證不過的項目直接不輸出；整段摘要裡找不到依據的數字或名詞會標示出來</span><span class="en">Items whose citations do not check out are dropped; ungrounded numbers or names in the summary are flagged</span></li>
           <li><span class="zh">校正後的逐字稿保留原始辨識結果；校正幅度異常時自動保留原文</span><span class="en">Corrected transcripts keep the raw recognition; abnormal edits fall back to the original</span></li>
+          <li><span class="zh">在 WebUI 人工修改逐字稿（v2.35.0 起）：第一次存檔留一份修改前的檔案，HTML 逐字稿註明已修改與時間；<b>不記錄是誰改的、不留每一次的修改歷程</b></span><span class="en">Editing a transcript in the WebUI (since v2.35.0): the first save keeps a copy of the unedited file and the HTML transcript notes the edit and its time; <b>who edited it and the history of each edit are not recorded</b></span></li>
         </ul>
       </div>
       <div class="card"><h3><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="zh">透明與品質</span><span class="en">Transparency and quality</span></h3>
@@ -143,6 +144,7 @@
           <li><span class="zh">準確度、速度與已知限制公開在 BENCHMARKS.md</span><span class="en">Accuracy, speed and known limits are published in BENCHMARKS.md</span></li>
           <li><span class="zh">每次發版前在三個平台跑守門測試（測試程式與結果沒有公開）；改了什麼都記在 CHANGELOG</span><span class="en">A release gate runs on three platforms before every release (tests and results not published); every change is in the CHANGELOG</span></li>
           <li><span class="zh"><b>已安裝的模型與套件不會自己更新</b>：朗讀模型、辭典資料、Windows 口譯麥克風驅動固定版本；辨識、講者辨識、翻譯模型與 Python 套件是安裝時取得當時的版本，<b>沒有全部鎖定</b></span><span class="en"><b>Installed models and packages never update themselves</b>: text-to-speech models, dictionary data and the Windows interpreter mic driver are pinned; recognition, diarization and translation models and Python packages are whatever was current at install time, <b>not all pinned</b></span></li>
+          <li><span class="zh">每一版附軟體物料清單（SBOM，CycloneDX 1.5 格式的 <code>sbom.cdx.json</code>，v2.35.0 起）：每一項標明是隨這一版發佈、版本固定，還是安裝當下才決定版本</span><span class="en">Every release ships a software bill of materials (SBOM, CycloneDX 1.5 <code>sbom.cdx.json</code>, since v2.35.0): each entry says whether it ships with the release, is pinned, or is resolved at install time</span></li>
         </ul>
       </div>
       <div class="card"><h3><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span class="zh">朗讀與保存期限</span><span class="en">Text-to-speech and retention</span></h3>

@@ -32,6 +32,14 @@ Published advisories: https://github.com/jasoncheng7115/jt-live-whisper/security
 Each release has a git tag (`v2.34.1`) and a GitHub Release; earlier versions back to 2.16.4 are tagged where the
 release commit could be identified.
 
+## Software Bill of Materials
+
+Since 2.35.0 every release ships a CycloneDX 1.5 SBOM: `sbom.cdx.json` in the repository and
+`jt-live-whisper-<version>.sbom.cdx.json` attached to the GitHub Release. Most components are downloaded by the
+installer at install time, so each entry is marked (`jtlw:pinning`): `bundled` (shipped in this release, with
+SHA-256), `pinned` (downloaded at a fixed version, commit or SHA-256) or `install-time` (whatever is current when you
+install; only the installer's version requirement is listed, so your installed versions may differ).
+
 ---
 
 ## 資安問題通報（中文）
@@ -43,3 +51,4 @@ release commit could be identified.
 - 通報時請不要附上真實的會議錄音或逐字稿
 - 已發布的安全公告：https://github.com/jasoncheng7115/jt-live-whisper/security/advisories（編號與修正版本見上方英文段的表格）
 - 每一版都有 git tag（例如 `v2.34.1`）與 GitHub Release；更早的版本（2.16.4 起）找得到發版 commit 的也補了 tag
+- 軟體物料清單（SBOM）：2.35.0 起每一版附 CycloneDX 1.5 格式的 `sbom.cdx.json`（原始碼裡，也掛在 GitHub Release 附件 `jt-live-whisper-<版本>.sbom.cdx.json`）。大部分元件是安裝程式在安裝當下才下載，所以每一項都標明（`jtlw:pinning`）：`bundled`（隨這一版發佈，附 SHA-256）、`pinned`（安裝時下載、版本固定，附版本或 commit、SHA-256）、`install-time`（安裝當下的版本，只寫安裝程式要求的範圍，實際裝到的可能不同）

@@ -947,7 +947,7 @@ $banner_line = '=' * $cols
 if (-not $env:JTLW_UPGRADE_REPO) {          # 升級時交給新版接手的那一次不再印標題（同一個畫面）
 Write-Host ""
 Write-Host "${C_TITLE}${banner_line}${NC}"
-Write-Host "${C_TITLE}${BOLD}  jt-live-whisper v2.34.1 - 100% 全地端 AI 語音工具箱 - Windows 安裝程式${NC}"
+Write-Host "${C_TITLE}${BOLD}  jt-live-whisper v2.35.0 - 100% 全地端 AI 語音工具箱 - Windows 安裝程式${NC}"
 Write-Host "${C_TITLE}  by Jason Cheng (Jason Tools)${NC}"
 Write-Host "${C_TITLE}${banner_line}${NC}"
 Write-Host ""
@@ -976,7 +976,7 @@ if ($Upgrade) {
     $UPGRADE_FILES = @("translate_meeting.py","start.sh","start.ps1","install.sh","install.ps1",
                        "install-linux.sh","SOP.md","README.md","CHANGELOG.md","BENCHMARKS.md","COMPLIANCE.md","webui.py",
                        "webui.html","subtitle_overlay.py","sck_audio_capture.swift",
-                       "jtlw_tls.py","remote_whisper_server.py",
+                       "jtlw_tls.py","jtlw_transcript.py","remote_whisper_server.py",
                        # 會議摘要（v2.25.0）：第一個放在子資料夾的，複製時要先建資料夾
                        "jtdt_meeting/__init__.py","jtdt_meeting/meeting_insight.py",
                        "jtdt_meeting/meeting_charts.py","jtdt_meeting/transcript_parse.py",
