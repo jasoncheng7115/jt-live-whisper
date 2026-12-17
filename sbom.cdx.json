@@ -4,7 +4,7 @@
  "serialNumber": "urn:uuid:8168f455-2bff-53c2-b563-b0b9189bd3dc",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-11-27T00:00:00Z",
+  "timestamp": "2026-12-13T00:00:00Z",
   "component": {
    "type": "application",
    "bom-ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
