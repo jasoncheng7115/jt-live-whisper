@@ -43,3 +43,6 @@ api_data/
 tts_voices/
 tts_tmp/
 tts_data/
+
+# WebUI 安全事件紀錄（v2.36.0）
+audit/

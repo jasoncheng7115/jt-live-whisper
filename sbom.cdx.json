@@ -1,16 +1,16 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.5",
- "serialNumber": "urn:uuid:8168f455-2bff-53c2-b563-b0b9189bd3dc",
+ "serialNumber": "urn:uuid:7fb72fad-6af1-5233-9909-c208886e5498",
  "version": 1,
  "metadata": {
-  "timestamp": "2026-12-13T00:00:00Z",
+  "timestamp": "2026-12-23T00:00:00Z",
   "component": {
    "type": "application",
-   "bom-ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
+   "bom-ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.36.0",
    "name": "jt-live-whisper",
-   "version": "2.35.0",
-   "purl": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
+   "version": "2.36.0",
+   "purl": "pkg:github/jasoncheng7115/jt-live-whisper@v2.36.0",
    "licenses": [
     {
      "license": {
@@ -3472,7 +3472,7 @@
  ],
  "dependencies": [
   {
-   "ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.35.0",
+   "ref": "pkg:github/jasoncheng7115/jt-live-whisper@v2.36.0",
    "dependsOn": [
     "bundled:jtdt_meeting",
     "bundled:voice:b00000000001",

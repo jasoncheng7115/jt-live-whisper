@@ -95,6 +95,91 @@ TRANSLATE_SCRIPT = BASE_DIR / "translate_meeting.py"
 CONFIG_FILE = BASE_DIR / "config.json"
 
 
+def _private_mode(mode):
+    """設定檔的權限：拿掉「同群組可寫」與「其他帳號的全部權限」（裡面有密碼雜湊、LLM 金鑰、轉發 token），
+    其餘照管理者設的（640 讓服務帳號的群組讀得到，照舊保留）"""
+    return mode & 0o740
+
+
+def _tighten_config_mode():
+    """WebUI 啟動時收緊既有設定檔的權限（以前跟著 umask 建成 664／644，同一台的其他帳號讀得到）。Windows 不適用"""
+    if os.name == "nt":
+        return
+    try:
+        m = CONFIG_FILE.stat().st_mode & 0o777
+        if m != _private_mode(m):
+            os.chmod(CONFIG_FILE, _private_mode(m))
+    except OSError:
+        pass                         # 不是檔案擁有者：改不了，不影響執行
+
+
+# ─── 安全事件紀錄（v2.36.0）─────────────────────────────────────
+# audit/webui.log：一行一個 JSON（與 jtlw_api/log.py 同樣的 ts／level／event），給管理者與 SIEM 讀。
+# **不可以放在 logs/**：那裡的檔案網頁讀得到。**不可以記**：密碼、token、逐字稿與詞彙內容、查詢字串（可能有 ?token=）。
+AUDIT_FILE = BASE_DIR / "audit" / "webui.log"
+_AUDIT_MAX, _AUDIT_KEEP = 10 * 1024 * 1024, 5
+_AUDIT_REPEAT_SEC = 60               # 同一來源、同一件事重複時多久記一次（舊密碼留在瀏覽器時畫面每秒輪詢）
+_audit_lock = threading.RLock()     # 可重入：Ctrl+C 的處理函式在同一條執行緒也會記一筆，用 Lock 會永遠等不到
+_audit_seen = {}                     # (事件, 來源, …) → 上次記錄的時間；只放在記憶體
+_audit_failed = [False]
+
+
+def _audit(event, request=None, level="info", **fields):
+    now = time.time()
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now)) + f".{int(now * 1000) % 1000:03d}"
+                 + time.strftime("%z", time.localtime(now)),
+           "level": level, "event": event}
+    if request is not None:
+        rec["client_ip"] = _client_ip(request)
+    rec.update({k: (v[:300] if isinstance(v, str) else v) for k, v in fields.items() if v is not None})
+    try:
+        line = (json.dumps(rec, ensure_ascii=False) + "\n").encode("utf-8", "replace")
+        with _audit_lock:
+            AUDIT_FILE.parent.mkdir(mode=0o700, exist_ok=True)
+            if AUDIT_FILE.exists() and AUDIT_FILE.stat().st_size + len(line) > _AUDIT_MAX:
+                for i in range(_AUDIT_KEEP - 1, 0, -1):
+                    old = AUDIT_FILE.with_name(f"{AUDIT_FILE.name}.{i}")
+                    if old.exists():
+                        os.replace(old, AUDIT_FILE.with_name(f"{AUDIT_FILE.name}.{i + 1}"))
+                os.replace(AUDIT_FILE, AUDIT_FILE.with_name(AUDIT_FILE.name + ".1"))
+            fd = os.open(str(AUDIT_FILE), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+            try:
+                os.write(fd, line)
+            finally:
+                os.close(fd)
+    except OSError as e:             # 寫不進去不可以讓 WebUI 停擺，但要說一次
+        if not _audit_failed[0]:
+            _audit_failed[0] = True
+            print(f"[WebUI] 安全事件紀錄寫不進 {AUDIT_FILE}：{e}", flush=True)
+
+
+def _audit_first(*key):
+    """同樣的事 _AUDIT_REPEAT_SEC 秒內只回一次 True"""
+    now = time.monotonic()
+    with _audit_lock:
+        last = _audit_seen.get(key)
+        if last is not None and now - last < _AUDIT_REPEAT_SEC:
+            return False
+        if len(_audit_seen) >= 4096:
+            _audit_seen.clear()
+        _audit_seen[key] = now
+    return True
+
+
+def _audit_denied(request, token, status, path):
+    """被拒絕的請求：沒帶密碼（剛打開畫面都會有）、密碼錯誤、密碼對但權限不足，三種分開記。
+    每個不同的錯誤密碼都記（看得出有人在猜），同一個錯誤密碼重複送只記一次"""
+    role = None
+    if token:
+        role = ("admin" if _pw_match(token, _webui_passwords["admin"])
+                else "read" if _pw_match(token, _webui_passwords["read"]) else None)
+    event = "access.denied" if role else "auth.failed" if token else "auth.required"
+    # 記憶體裡也不留密碼：只用這次執行的雜湊值分辨是不是同一個
+    if _audit_first(event, _client_ip(request), hash(token), path if event != "auth.failed" else ""):
+        _audit(event, request, level="info" if event == "auth.required" else "warn",
+               path=path, status=status, role=role)
+
+
 def _write_config(cfg):
     """寫 config.json：先寫暫存檔再換上，寫到一半當掉不會留下壞掉的設定檔（壞掉的話主程式會用預設值執行）；
     保留原本的權限（裡面有密碼與 token）（2026-10-05）"""
@@ -105,7 +190,7 @@ def _write_config(cfg):
             f.write(json.dumps(cfg, ensure_ascii=False, indent=4))
         if CONFIG_FILE.exists():
             try:
-                shutil.copymode(str(CONFIG_FILE), tmp)
+                os.chmod(tmp, _private_mode(CONFIG_FILE.stat().st_mode & 0o777))
             except OSError:
                 pass
         os.replace(tmp, str(CONFIG_FILE))
@@ -616,10 +701,17 @@ async def _ip_allowlist(request, call_next):
     而漏掉的那個就是出事的那個（2026-09-22 盤點時發現四個端點沒有任何防護）。
     """
     client = _client_ip(request)
+    path = request.url.path
     if not _ip_allowed(client):
+        if _audit_first("ip.denied", client):
+            _audit("ip.denied", request, level="warn", path=path, status=403)
         return JSONResponse({"ok": False, "error": "來源位址不在允許清單內"},
                             status_code=403)
-    return await call_next(request)
+    resp = await call_next(request)
+    if resp.status_code in (401, 403) and path != "/api/auth":      # /api/auth 的密碼在內容裡，由它自己記
+        _audit_denied(request, request.headers.get("X-Auth-Token", "") or request.query_params.get("token", ""),
+                      resp.status_code, path)
+    return resp
 
 # ─── 靜態檔案服務（logs/ 子目錄，供 WebUI 開啟逐字稿/摘要 HTML）───
 # v2.22.2 前是 app.mount(StaticFiles)——**完全不經授權**，區網內知道檔名（時間戳可推）就能讀逐字稿與摘要。
@@ -648,6 +740,8 @@ async def serve_logs(request: Request, rel: str):
     if logs_dir not in target.parents or not target.is_file():
         return JSONResponse({"ok": False, "error": "找不到檔案"}, status_code=404)
     from fastapi.responses import FileResponse
+    if _audit_first("file.read", _client_ip(request), str(target)):      # 播放器會分段要很多次
+        _audit("file.read", request, path=request.url.path)
     resp = FileResponse(str(target))
     if by_query and top == "logs":
         resp.set_cookie("jtlw_logs", _logs_session_new(), path="/logs", httponly=True, samesite="strict",
@@ -917,6 +1011,7 @@ def _sigint_handler(sig, frame):
     _STOPPING[0] = True
     _say("\n  正在停止...（再按一次 Ctrl+C 立刻結束）")
     _stop_proc()
+    _audit("webui.stop")
     _say("  WebUI 已停止")
     os._exit(0)
 
@@ -965,6 +1060,50 @@ def _pump_stderr(p):
         pass
 
 
+# 主程式的標準輸出有逐字稿與譯文。WebUI 在終端機裡跑時照樣顯示；不是終端機（systemd 服務、重導到檔案）時
+# 以前整份跟著進了 journald＝會議內容留在系統日誌裡。現在只放行這些開頭的訊息，其他的讀掉不寫（v2.36.0）
+_CHILD_NOTICE_RE = re.compile(r"\[(錯誤|警告|提示|注意|提醒|降級|錄音|系統音訊|防止睡眠|版本不一致)\]")
+
+
+def _child_notice(raw):
+    """要寫進日誌的那一行（去掉色碼）；逐字稿、進度等回 None"""
+    line = _ANSI_RE.sub("", raw.decode("utf-8", "replace")).strip().split("\r")[-1].strip()
+    return line if _CHILD_NOTICE_RE.match(line) else None
+
+
+def _pump_stdout(p):
+    """一定要讀到 EOF（管線塞滿主程式會卡住，GitHub issue #8 同一種問題）。
+    讀固定大小、自己切行：進度只用 \\r 更新時很久都沒有換行，不可以一直累積"""
+    buf = b""
+    try:
+        while True:
+            chunk = p.stdout.read1(65536)
+            lines = (buf + chunk).split(b"\n")
+            buf = lines.pop()[-65536:]
+            if not chunk and buf:
+                lines.append(buf)
+            for raw in lines:
+                line = _child_notice(raw)
+                if line:
+                    _say(line)
+            if not chunk:
+                return
+    except Exception:
+        # 出錯也要繼續讀掉，不然主程式會卡在寫入
+        try:
+            while p.stdout.read(65536):
+                pass
+        except Exception:
+            pass
+
+
+def _stdout_is_terminal():
+    try:
+        return sys.stdout.isatty()
+    except Exception:
+        return False
+
+
 def _error_detail(lines):
     """畫面上要顯示的錯誤原因：有「[錯誤]」就從第一個「[錯誤]」開始，否則取最後幾行（例如 Traceback 的最後一行）"""
     lines = [l for l in lines if l]
@@ -992,7 +1131,11 @@ def _start_proc(args: list):
         else:
             _popen_kw["start_new_session"] = True
         _popen_kw["stderr"] = subprocess.PIPE
+        if not _stdout_is_terminal():
+            _popen_kw["stdout"] = subprocess.PIPE
         _proc = subprocess.Popen(cmd, **_popen_kw)
+        if _proc.stdout is not None:
+            threading.Thread(target=_pump_stdout, args=(_proc,), daemon=True).start()
         _proc._start_time = time.monotonic()
         _proc._err_tail = collections.deque(maxlen=40)
         _proc._err_pump = threading.Thread(target=_pump_stderr, args=(_proc,), daemon=True)
@@ -1306,7 +1449,7 @@ def _get_config():
         "default_engine": "llm" if llm_host else "nllb",
         "sck": sck, "is_macos": sys.platform == "darwin",
         "is_linux": sys.platform.startswith("linux"),
-        "last": last, "version": "2.35.0",
+        "last": last, "version": "2.36.0",
         # 網頁需要的後端功能等級：只換了檔案、WebUI 沒重開時，新網頁會連到舊後端（2026-10-09 Mac 實際發生：
         # 「無法取得文字轉語音狀態」）。網頁發現等級不夠就請使用者重新啟動 WebUI，不會亂報錯
         "api_level": 2, "interp_rate_default": _TM_INTERP_RATE_DEFAULT,
@@ -1365,9 +1508,12 @@ async def api_auth(request: Request, body: dict = {}):
     if _is_local(request):
         return {"role": "admin", "is_local": True}
     if _pw_match(token, _webui_passwords["admin"]):
+        _audit("auth.ok", request, role="admin")
         return {"role": "admin"}
     if not _webui_passwords["read"] or _pw_match(token, _webui_passwords["read"]):
+        _audit("auth.ok", request, role="read", password=bool(_webui_passwords["read"]))
         return {"role": "read"}
+    _audit_denied(request, token, 401, "/api/auth")
     return JSONResponse({"role": "denied", "error": "密碼錯誤"}, status_code=401)
 
 
@@ -1401,6 +1547,7 @@ async def api_save_listen(request: Request, body: dict = {}):
         _write_config(cfg)
     except Exception as e:
         return JSONResponse({"ok": False, "error": str(e)})
+    _audit("config.changed", request, item="listen", value="all" if body["all"] else "local")
     return {"ok": True, "restart": body["all"] != _listen_is_all(_LISTEN_NOW[0] or LISTEN_ALL)}
 
 
@@ -1425,6 +1572,9 @@ async def api_save_passwords(request: Request, body: dict = {}):
         _write_config(cfg)
     except Exception as e:
         return JSONResponse({"ok": False, "error": str(e)})
+    for role in ("read", "admin"):
+        if role in body:
+            _audit("config.changed", request, item=f"password.{role}", value="set" if _webui_passwords[role] else "cleared")
     return {"ok": True}
 
 
@@ -1454,6 +1604,7 @@ async def api_save_keyword(request: Request):
         _write_config(cfg)
     except Exception as e:
         return JSONResponse({"ok": False, "error": str(e)})
+    _audit("config.changed", request, item="keyword")
     return {"ok": True}
 
 
@@ -1564,6 +1715,7 @@ async def api_save_forward(request: Request):
         _write_config(cfg)
     except Exception as e:
         return JSONResponse({"ok": False, "error": str(e)})
+    _audit("config.changed", request, item="forward")
     return {"ok": True}
 
 
@@ -1794,6 +1946,7 @@ async def api_transcript_save(request: Request, body: dict = {}):
     except (ValueError, TypeError) as e:
         return JSONResponse({"ok": False, "error": f"修改內容格式不對：{e}"}, status_code=400)
     r["ok"] = True
+    _audit("transcript.saved", request, file=target.name)
     return JSONResponse(r)
 
 
@@ -1826,6 +1979,7 @@ async def api_transcript_summarize(request: Request, body: dict = {}):
                 return JSONResponse({"ok": False, "error": f"LLM 主機：{_perr}"}, status_code=400)
         args += ["--llm-host", host]
     pid = await asyncio.to_thread(_start_proc, args)
+    _audit("job.started", request, source="resummarize")
     return {"ok": True, "status": "started", "pid": pid, "args": args}
 
 
@@ -1860,6 +2014,7 @@ async def api_upload_file(request: Request, file: UploadFile = FastFile(...)):
         return JSONResponse({"ok": False, "error": err}, status_code=403)
     name = _safe_upload_name(file.filename)
     if not name:
+        _audit("upload.rejected", request, level="warn", reason="name", status=400)
         return JSONResponse({"ok": False, "error": "檔名或副檔名不允許（只接受音訊／影片檔，或朗讀用的 .txt／.md／.srt／.vtt）"},
                             status_code=400)
     rec_dir = (BASE_DIR / "recordings").resolve()
@@ -1887,7 +2042,9 @@ async def api_upload_file(request: Request, file: UploadFile = FastFile(...)):
                 f.write(chunk)
     except ValueError as e:
         dest.unlink(missing_ok=True)
+        _audit("upload.rejected", request, level="warn", reason="size", status=413, size_bytes=size)
         return JSONResponse({"ok": False, "error": str(e)}, status_code=413)
+    _audit("upload.done", request, file=dest.name, size_bytes=size)
     return JSONResponse({"ok": True, "name": dest.name, "size": round(size / 1048576, 1),
                          "path": str(dest), "rel": f"recordings/{dest.name}"})
 
@@ -2085,6 +2242,7 @@ async def api_start(request: Request, body: dict = {}):
             if _c.get("llm_api_key") != _key:
                 _c["llm_api_key"] = _key
                 _write_config(_c)
+                _audit("config.changed", request, item="llm_api_key", value="set")
         except Exception as e:
             return JSONResponse({"status": "error", "error": f"API 金鑰存不進設定檔：{e}"}, status_code=500)
     if body.get("source") in ("tts", "tts_file"):
@@ -2102,6 +2260,7 @@ async def api_start(request: Request, body: dict = {}):
     else:
         args = _build_args(body)
     pid = await asyncio.to_thread(_start_proc, args)
+    _audit("job.started", request, source=str(body.get("source") or ("file" if body.get("input_files") else "live")))
     # 儲存前次使用的設定到 config.json
     try:
         cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8")) if CONFIG_FILE.exists() else {}
@@ -2210,6 +2369,7 @@ async def api_stop(request: Request):
         return JSONResponse({"status": "error", "error": err}, status_code=403)
     # 在 thread pool 跑避免阻塞 event loop（_stop_proc 最多耗 7 秒：4+2+1）
     await asyncio.to_thread(_stop_proc)
+    _audit("job.stopped", request)
     # 廣播停止事件
     await broadcast(json.dumps({"type": "stopped"}))
     return {"status": "stopped"}
@@ -2459,6 +2619,7 @@ async def api_tts_voice_add(request: Request, file: UploadFile = FastFile(...)):
     if not _tts.get_voice(t.get("voice"), missing_ok=True):      # 第一個聲音直接當預設
         t["voice"] = meta["id"]
         _write_config(cfg)
+    _audit("voice.added", request, voice_id=meta["id"])
     return {"ok": True, "voice": _tts.public_voice(meta)}
 
 
@@ -2492,6 +2653,7 @@ def api_tts_voice_delete(request: Request, vid: str):
     if (cfg.get("tts") or {}).get("voice") == vid:
         cfg["tts"]["voice"] = ""
         _write_config(cfg)
+    _audit("voice.deleted", request, voice_id=vid)
     return {"ok": True, "gpu": gpu}
 
 
@@ -2710,10 +2872,13 @@ async def websocket_endpoint(ws: WebSocket):
     # (2) 自己判斷本機、沒走 _client_ip → 反向代理後面全部當本機；(3) HTTP middleware 管不到 WebSocket，
     # allowed_ips 對 /ws 無效；(4) 停止／暫停／靜音只要唯讀（沒設唯讀密碼時任何人都行）。一律改用共用函式。
     if not _ip_allowed(_client_ip(ws)):
+        if _audit_first("ip.denied", _client_ip(ws)):
+            _audit("ip.denied", ws, level="warn", path="/ws", status=403)
         await ws.close(code=4003, reason="來源位址不在允許清單內")
         return
     level = _ws_level(ws)
     if level is None:
+        _audit_denied(ws, ws.query_params.get("token", ""), 403, "/ws")
         await ws.close(code=4001, reason="需要密碼")
         return
     await ws.accept()
@@ -2728,6 +2893,7 @@ async def websocket_endpoint(ws: WebSocket):
                     continue
                 if msg.get("action") == "stop":
                     await asyncio.to_thread(_stop_proc)
+                    _audit("job.stopped", ws)
                     await broadcast(json.dumps({"type": "stopped"}))
                 elif msg.get("action") == "mute":
                     # 寫入靜音 flag 檔案，translate_meeting.py 的 audio callback 會檢查
@@ -2932,8 +3098,11 @@ def main():
             print("  [安全] 設定檔裡舊格式的 WebUI 密碼雜湊已換成加鹽的 PBKDF2（密碼不變）")
     except Exception as e:
         print(f"  [安全] 舊格式的 WebUI 密碼雜湊換不了，照舊格式比對：{e}")
+    _tighten_config_mode()
     listen = _listen_host()
     _LISTEN_NOW[0] = listen
+    _audit("webui.start", listen=listen, port=args.port, tls=scheme == "https",
+           read_password=bool(_webui_passwords["read"]), admin_password=bool(_webui_passwords["admin"]))
     if _listen_is_all(listen):
         for line in _remote_access_warnings():
             print(f"  [安全提醒] {line}")
@@ -2960,6 +3129,7 @@ def main():
     finally:
         _STOPPING[0] = True             # 這裡在等存檔時再按 Ctrl+C → 立刻結束，不可以再進 _stop_proc
         _stop_proc()
+        _audit("webui.stop")
         _say("\n  WebUI 已停止")
         os._exit(0)
 

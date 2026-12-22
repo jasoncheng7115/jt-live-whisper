@@ -398,6 +398,8 @@ class ApiState:
         self._sweep_work_files(job["job_id"])
         err = make_error(code, stage=stage, details=details)
         job.setdefault("errors", []).append(err)
+        # 送件後預先抓音檔失敗（來源回 404、網址過期）不經過 engine.run，以前日誌裡完全沒有失敗的紀錄
+        jlog.error("job.failed", job_id=job["job_id"], client=job.get("_client"), stage=stage, code=code, details=details)
         for t, s in job["tasks"].items():
             if s == "pending":
                 job["tasks"][t] = "failed" if STAGE_FOR_TASK.get(t) == stage or t == "transcribe" else "skipped"

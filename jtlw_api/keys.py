@@ -31,8 +31,15 @@ def _load():
 
 
 def _save(cfg):
-    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+    # 新建的設定檔只有擁有者讀得到；既有的拿掉其他帳號的權限（裡面有金鑰雜湊與 token）
+    fd = os.open(CONFIG_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+    if os.name != "nt":
+        try:
+            os.chmod(CONFIG_FILE, os.stat(CONFIG_FILE).st_mode & 0o740)
+        except OSError:
+            pass
 
 
 def cmd_add(argv):

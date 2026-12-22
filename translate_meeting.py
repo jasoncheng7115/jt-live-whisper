@@ -1692,7 +1692,8 @@ def save_config(cfg):
             f.write(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
         if os.path.exists(CONFIG_PATH):
             try:
-                shutil.copymode(CONFIG_PATH, tmp)
+                # 其他帳號不可讀、同群組不可寫（跟 webui.py 的 _private_mode 相同；裡面有密碼雜湊與金鑰）
+                os.chmod(tmp, os.stat(CONFIG_PATH).st_mode & 0o740)
             except OSError:
                 pass
         os.replace(tmp, CONFIG_PATH)
@@ -2748,7 +2749,7 @@ ASR_ENGINES = [
     ("moonshine", "Moonshine", "真串流，低延遲，僅英文"),
 ]
 
-APP_VERSION = "2.35.0"
+APP_VERSION = "2.36.0"
 
 # faster-whisper 離線辨識參數（含長音檔幻覺防護）— 標準模式
 # - condition_on_previous_text=False：切斷上一段 prompt 傳染，避免一個短句卡住後幻覺自我強化

@@ -99,6 +99,7 @@
       <a class="lv3" href="#q-llm-在反向代理nginxlitellm後面測試連線一直無法連線-主機11434">Q: LLM 在反向代理（nginx、LiteLLM）後面，測試連線一直「無法連線 主機:11434」？</a>
       <a class="lv3" href="#q-開始時出現設定檔讀不懂">Q: 開始時出現「設定檔讀不懂」？</a>
       <a class="lv3" href="#q-字幕的譯文出現翻譯失敗">Q: 字幕的譯文出現「（翻譯失敗）」？</a>
+      <a class="lv3" href="#q-webui-安全事件紀錄在哪裡">Q: WebUI 安全事件紀錄在哪裡？</a>
       <a class="lv3" href="#q-搬遷資料夾後程式無法執行">Q: 搬遷資料夾後程式無法執行？</a>
       <a class="lv3" href="#q-沒有-ollama-伺服器怎麼辦">Q: 沒有 Ollama 伺服器怎麼辦？</a>
       <a class="lv3" href="#q---input-找不到-ffmpeg">Q: --input 找不到 ffmpeg？</a>
@@ -141,7 +142,7 @@
   </aside>
   <article class="doc-body md">
 <h1 id="jt-live-whisper-安裝與使用-sop">jt-live-whisper 安裝與使用 SOP</h1>
-<p>即時英翻中字幕系統 v2.35.0 (by Jason Cheng)</p>
+<p>即時英翻中字幕系統 v2.36.0 (by Jason Cheng)</p>
 <table>
 <thead>
 <tr>
@@ -4057,6 +4058,59 @@ LLM 主機填「主機:連接埠」（例如 <code>192.168.1.40:11434</code>）�
 <h3 id="q-字幕的譯文出現翻譯失敗">Q: 字幕的譯文出現「（翻譯失敗）」？</h3>
 <p>LLM 伺服器沒有回應、逾時或回傳錯誤時，原文照樣顯示，譯文標「（翻譯失敗）」，終端機會說明原因（同樣的狀況每 60 秒最多提示一次）。
 常見原因是共用的 Ollama 正在忙、或翻譯模型被別的工作擠出記憶體。v2.26.12 以前這種情況連原文都不會顯示、也沒有任何訊息。</p>
+<h3 id="q-webui-安全事件紀錄在哪裡">Q: WebUI 安全事件紀錄在哪裡？</h3>
+<p>v2.36.0 起在安裝資料夾的 <code>audit/webui.log</code>（一行一個 JSON，單檔 10 MB 輪替、保留 5 份，只有執行 WebUI 的帳號讀得到）。
+每一筆都有 <code>ts</code>（含時區）、<code>level</code>、<code>event</code>，來自連線的另有 <code>client_ip</code>：</p>
+<table>
+<thead>
+<tr>
+<th>event</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>auth.ok</code></td>
+<td>遠端以密碼登入成功（<code>role</code>：<code>admin</code>／<code>read</code>；沒設唯讀密碼時 <code>password</code> 是 <code>false</code>）</td>
+</tr>
+<tr>
+<td><code>auth.failed</code></td>
+<td>密碼錯誤。每個不同的錯誤密碼記一筆，同一個重複送時 60 秒記一筆</td>
+</tr>
+<tr>
+<td><code>auth.required</code></td>
+<td>沒有帶密碼（從別台電腦剛打開畫面時都會有，屬正常）</td>
+</tr>
+<tr>
+<td><code>access.denied</code></td>
+<td>密碼正確但權限不足（例如唯讀身分要停止作業）</td>
+</tr>
+<tr>
+<td><code>ip.denied</code></td>
+<td>來源位址不在允許清單（同一來源 60 秒記一筆）</td>
+</tr>
+<tr>
+<td><code>config.changed</code></td>
+<td>設定變更（<code>item</code>：密碼、監聽位址、關鍵字通知、字幕轉發、LLM 金鑰；不記錄密碼與金鑰的內容）</td>
+</tr>
+<tr>
+<td><code>upload.done</code>、<code>upload.rejected</code>、<code>file.read</code></td>
+<td>上傳、上傳被拒（檔名或大小）、讀取逐字稿或錄音檔</td>
+</tr>
+<tr>
+<td><code>transcript.saved</code>、<code>voice.added</code>、<code>voice.deleted</code></td>
+<td>修改逐字稿、新增與刪除朗讀的聲音</td>
+</tr>
+<tr>
+<td><code>job.started</code>、<code>job.stopped</code>、<code>webui.start</code>、<code>webui.stop</code></td>
+<td>作業與 WebUI 的開始、停止</td>
+</tr>
+</tbody></table>
+<ul>
+<li>檔名會出現在紀錄裡；檔名含會議名稱時，要考慮誰看得到這份紀錄</li>
+<li>放在反向代理後面時，要設定 <code>webui.trusted_proxies</code>，<code>client_ip</code> 才會是真正的來源</li>
+</ul>
+<p><strong>升級前的系統日誌</strong>：v2.35.0 以前的伺服器版，逐字稿會寫進系統日誌。要清掉的話，先確認其他服務的日誌也可以刪（journald 沒辦法只刪一個服務的），
+再執行 <code>sudo journalctl --rotate &amp;&amp; sudo journalctl --vacuum-time=1s</code>。日誌已經轉送到別台主機的，要在那一台另外處理。</p>
 <h3 id="q-搬遷資料夾後程式無法執行">Q: 搬遷資料夾後程式無法執行？</h3>
 <p>重新執行安裝腳本（macOS: <code>./install.sh</code>、Windows: <code>.\install.ps1</code>），它會自動偵測並修復。</p>
 <h3 id="q-沒有-ollama-伺服器怎麼辦">Q: 沒有 Ollama 伺服器怎麼辦？</h3>

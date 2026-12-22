@@ -68,6 +68,13 @@ _exit_if_venv_python_changed(
     "文字轉語音的 venv-tts 要重建：在用戶端重新執行安裝程式，設定 GPU 伺服器的文字轉語音" if "--tts-worker" in sys.argv else
     "請在用戶端重新執行安裝程式（./install.sh 或 install.ps1），檢查 GPU 伺服器時選擇修復：會重建伺服器的 venv")
 
+def _one_line(v, limit=500):
+    """寫進日誌的外來值（用戶端送的模型名稱、帶有它的錯誤訊息）：控制字元跳脫、太長截斷。
+    不處理的話送一個含換行的名稱就能在日誌裡多寫一行假的紀錄（v2.36.0）"""
+    out = "".join(c if c.isprintable() else c.encode("unicode_escape").decode("ascii") for c in str(v))
+    return out if len(out) <= limit else out[:limit] + "…"
+
+
 # ── Qwen3-ASR worker（v2.23.0，實驗）──────────────────────────────
 # vLLM 0.14 鎖 torch 2.9.1，這支服務的 venv 是 torch 2.10 → Qwen 必須在**獨立 venv 的子行程**跑。
 # 伺服器自動更新只推 server.py 一個檔案，所以 worker 也寫在這裡，以 `--qwen-worker <port>` 啟動；
@@ -125,7 +132,7 @@ def _qwen_worker_main():
                              language=[lang] * len(ks))
             except Exception as e:           # 對齊失敗：這幾窗沒有逐字時間，文字照樣回（主服務切句時不丟字）
                 align_failed += len(ks)
-                print(f"[qwen-worker] 對齊失敗 {len(ks)} 窗：{type(e).__name__}: {e}", flush=True)
+                print(f"[qwen-worker] 對齊失敗 {len(ks)} 窗：{type(e).__name__}: {_one_line(e)}", flush=True)
                 continue
             for k, xs in zip(ks, r):
                 stamps[k] = [[x.text, float(x.start_time), float(x.end_time)] for x in xs]
@@ -787,7 +794,7 @@ def _tts_worker_main():
             except (BrokenPipeError, ConnectionResetError):
                 pass                            # 用戶端取消（例如靜音）：停止合成
             except Exception as e:              # 標頭已經送出：不可以再寫錯誤回應（會混進音訊），只能斷線（音訊比預期短）
-                print(f"[文字轉語音] 串流合成中途失敗：{type(e).__name__}: {e}", file=sys.stderr, flush=True)
+                print(f"[文字轉語音] 串流合成中途失敗：{type(e).__name__}: {_one_line(e)}", file=sys.stderr, flush=True)
                 self.close_connection = True
             finally:
                 gen.close()
@@ -1355,7 +1362,7 @@ from starlette.concurrency import run_in_threadpool
 # **必須與 translate_meeting.py 的 APP_VERSION 同步**（版本號同步清單第 9 處）。
 # 2026-09-21 之前伺服器完全沒有版本號，用戶端也不檢查——GPU 上的服務缺了
 # v2.20.0 的講者辨識時間軸修正，而它是預設路徑，三天沒有人發現。
-SERVER_VERSION = "2.35.0"
+SERVER_VERSION = "2.36.0"
 
 # 講者辨識：只有 >= 這個秒數的段落才進分群（1.6s = resemblyzer partial 長度，
 # 短於它的聲紋是補零算出來的）。與 translate_meeting.py 必須一致。
@@ -2271,7 +2278,7 @@ def _diarize_legacy(wav_path, segments, num_speakers=None):
         _per_segment_trim = True
     except Exception as e:
         # 舊做法整檔修剪靜音，時間軸會錯位（v2.20.0 修掉的問題：檔尾偏移近 6 分鐘），不可以不說（2026-10-05）
-        print(f"  [講者辨識] 讀取音檔失敗（{type(e).__name__}: {e}），改用舊的讀法；講者與時間可能對不準", flush=True)
+        print(f"  [講者辨識] 讀取音檔失敗（{type(e).__name__}: {_one_line(e)}），改用舊的讀法；講者與時間可能對不準", flush=True)
         wav = preprocess_wav(wav_path)      # 退而求其次，維持舊行為
         _per_segment_trim = False
 
@@ -2383,7 +2390,7 @@ def _diarize_legacy(wav_path, segments, num_speakers=None):
         )
         cluster_labels = clusterer.predict(valid_embeddings)
     except Exception as e:
-        print(f"[diarize] 分群失敗: {e}，所有段落標記為 Speaker 1")
+        print(f"[diarize] 分群失敗: {_one_line(e)}，所有段落標記為 Speaker 1")
         return [0] * len(segments)
 
     # ── 餘弦相似度二次校正 ──
@@ -2488,9 +2495,9 @@ def _get_model_faster(model_size: str):
     _fw_av_compat()
     key = f"fw:{model_size}"
     if key not in _models:
-        print(f"[載入模型] {model_size} (faster-whisper, device={_device}, compute={_compute_type})")
+        print(f"[載入模型] {_one_line(model_size)} (faster-whisper, device={_device}, compute={_compute_type})")
         _models[key] = WhisperModel(model_size, device=_device, compute_type=_compute_type)
-        print(f"[模型就緒] {model_size}")
+        print(f"[模型就緒] {_one_line(model_size)}")
     return _models[key]
 
 
@@ -2508,9 +2515,9 @@ def _get_model_openai(model_size: str):
     ow_name = name_map.get(model_size, model_size)
     key = f"ow:{ow_name}"
     if key not in _models:
-        print(f"[載入模型] {ow_name} (openai-whisper, device={_torch_device})")
+        print(f"[載入模型] {_one_line(ow_name)} (openai-whisper, device={_torch_device})")
         _models[key] = openai_whisper.load_model(ow_name, device=_torch_device)
-        print(f"[模型就緒] {ow_name}")
+        print(f"[模型就緒] {_one_line(ow_name)}")
     return _models[key], ow_name
 
 
@@ -3437,7 +3444,7 @@ async def transcribe(
                             pool.shutdown(wait=True)
                             return
                         except Exception as e:
-                            print(f"[錯誤] Qwen3-ASR 失敗（{client_ip}）：{e}", flush=True)
+                            print(f"[錯誤] Qwen3-ASR 失敗（{client_ip}）：{_one_line(e)}", flush=True)
                             yield json.dumps({"type": "error", "detail": str(e)}, ensure_ascii=False) + "\n"
                     finally:
                         if not cancelled:
@@ -3565,7 +3572,7 @@ async def transcribe(
                 try:
                     gen.close()   # 未執行完時觸發 GeneratorExit，走 generator 自己的取消流程
                 except Exception as e:
-                    print(f"[警告] 關閉辨識串流失敗: {e}")
+                    print(f"[警告] 關閉辨識串流失敗: {_one_line(e)}")
                 lane.leave(ticket)
                 try:
                     os.unlink(tmp_path)
@@ -3590,7 +3597,7 @@ async def transcribe(
                 det, prob = await asyncio.to_thread(_detect_language_faster, tmp.name, model)
             except Exception as e:
                 det, prob = "", 0.0
-                print(f"[警告] 判斷語言失敗（照常辨識）：{e}")
+                print(f"[警告] 判斷語言失敗（照常辨識）：{_one_line(e)}")
             if det == reject_lang and prob >= 0.5:
                 return {"text": "", "segments": [], "language": det, "language_probability": round(prob, 3),
                         "rejected": True, "model": model, "duration": 0, "processing_time": 0, "device": _device}
@@ -3603,7 +3610,7 @@ async def transcribe(
                 segments, full_text, duration, proc_time = await asyncio.to_thread(
                     _transcribe_faster, tmp.name, model, language, is_noisy)
         except Exception as e:
-            print(f"[錯誤] 辨識失敗: {model} — {e}")
+            print(f"[錯誤] 辨識失敗: {_one_line(model)} — {_one_line(e)}")
             return JSONResponse(
                 status_code=500,
                 content={"error": f"辨識失敗: {model}", "detail": str(e)},
@@ -3734,7 +3741,7 @@ async def diarize(
             try:
                 speaker_labels, used, note, saturated = work.result()
             except Exception as e:
-                print(f"[錯誤] diarize 失敗: {e}")
+                print(f"[錯誤] diarize 失敗: {_one_line(e)}")
                 err = {"error": f"講者辨識失敗: {e}"}
                 yield _line({"type": "error", **err}) if ndjson else json.dumps(err).encode()
                 return
