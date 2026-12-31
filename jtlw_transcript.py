@@ -29,7 +29,13 @@ EDITED_NOTE = "逐字稿已在 WebUI 修改"
 
 
 class TranscriptError(Exception):
-    """給使用者看的錯誤（檔案不對、內容在這之間被改過、名字不合格）"""
+    """給使用者看的錯誤（檔案不對、內容在這之間被改過、名字不合格）。
+    message 是說明；conflict＝打開之後檔案被別人改過（WebUI 回 409）"""
+
+    def __init__(self, message, conflict=False):
+        super().__init__(message)
+        self.message = message
+        self.conflict = conflict
 
 
 def sha256_text(text):
@@ -218,7 +224,7 @@ def save(txt_path, sha, edits=None, names=None, merge=None, tm=None):
     with open(txt_path, encoding="utf-8", newline="") as fh:
         old = fh.read()
     if sha256_text(old) != sha:
-        raise TranscriptError("逐字稿在你打開之後被改過了（可能是另一個分頁或正在跑的作業），請重新載入再改")
+        raise TranscriptError("逐字稿在你打開之後被改過了（可能是另一個分頁或正在跑的作業），請重新載入再改", conflict=True)
     new = apply(old, edits, names, merge)
     if new == old:
         return {"sha": sha, "updated": [], "notes": ["沒有任何修改"]}

@@ -12,6 +12,7 @@ import argparse
 import asyncio
 import json
 import collections
+import errno
 import re
 import os
 import shutil
@@ -20,6 +21,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 import webbrowser
 from pathlib import Path
 
@@ -200,6 +202,25 @@ def _write_config(cfg):
         except OSError:
             pass
         raise
+
+
+def _error_reason(e, what):
+    """給畫面看的失敗原因：固定的說明，不把例外的原文送到瀏覽器（裡面有這台電腦的路徑；CodeQL py/stack-trace-exposure）。
+    原文印在終端機（背景服務是系統日誌），查問題時看那裡"""
+    print(f"[WebUI] {what}：{type(e).__name__}: {' '.join(str(e).split())}", flush=True)
+    code = getattr(e, "errno", None)
+    if code in (errno.ENOSPC, getattr(errno, "EDQUOT", None)) and code is not None:
+        why = "磁碟空間不足"
+    elif code == errno.EROFS:
+        why = "檔案系統是唯讀的"
+    elif isinstance(e, PermissionError):
+        why = "沒有寫入權限"
+    elif isinstance(e, (json.JSONDecodeError, UnicodeDecodeError)):
+        why = "設定檔 config.json 的內容讀不懂（格式錯誤）"
+    else:
+        why = "詳細原因請看執行 WebUI 的終端機或系統日誌"
+    return f"{what}：{why}"
+
 
 # 預先匯入 translate_meeting，避免首次 /api/config 才 lazy import 造成冷啟動延遲
 try:
@@ -1449,7 +1470,7 @@ def _get_config():
         "default_engine": "llm" if llm_host else "nllb",
         "sck": sck, "is_macos": sys.platform == "darwin",
         "is_linux": sys.platform.startswith("linux"),
-        "last": last, "version": "2.36.0",
+        "last": last, "version": "2.36.1",
         # 網頁需要的後端功能等級：只換了檔案、WebUI 沒重開時，新網頁會連到舊後端（2026-10-09 Mac 實際發生：
         # 「無法取得文字轉語音狀態」）。網頁發現等級不夠就請使用者重新啟動 WebUI，不會亂報錯
         "api_level": 2, "interp_rate_default": _TM_INTERP_RATE_DEFAULT,
@@ -1546,7 +1567,7 @@ async def api_save_listen(request: Request, body: dict = {}):
         cfg.setdefault("webui", {})["listen"] = LISTEN_ALL if body["all"] else LISTEN_LOCAL
         _write_config(cfg)
     except Exception as e:
-        return JSONResponse({"ok": False, "error": str(e)})
+        return JSONResponse({"ok": False, "error": _error_reason(e, "設定存不進去")})
     _audit("config.changed", request, item="listen", value="all" if body["all"] else "local")
     return {"ok": True, "restart": body["all"] != _listen_is_all(_LISTEN_NOW[0] or LISTEN_ALL)}
 
@@ -1571,7 +1592,7 @@ async def api_save_passwords(request: Request, body: dict = {}):
                                   "admin_sha256": _webui_passwords["admin"]}
         _write_config(cfg)
     except Exception as e:
-        return JSONResponse({"ok": False, "error": str(e)})
+        return JSONResponse({"ok": False, "error": _error_reason(e, "設定存不進去")})
     for role in ("read", "admin"):
         if role in body:
             _audit("config.changed", request, item=f"password.{role}", value="set" if _webui_passwords[role] else "cleared")
@@ -1603,7 +1624,7 @@ async def api_save_keyword(request: Request):
         cfg["keyword_alert"] = body
         _write_config(cfg)
     except Exception as e:
-        return JSONResponse({"ok": False, "error": str(e)})
+        return JSONResponse({"ok": False, "error": _error_reason(e, "設定存不進去")})
     _audit("config.changed", request, item="keyword")
     return {"ok": True}
 
@@ -1633,7 +1654,7 @@ async def api_save_overlay(request: Request):
         cfg["subtitle_overlay"] = body
         _write_config(cfg)
     except Exception as e:
-        return JSONResponse({"ok": False, "error": str(e)})
+        return JSONResponse({"ok": False, "error": _error_reason(e, "設定存不進去")})
     return {"ok": True}
 
 
@@ -1714,7 +1735,7 @@ async def api_save_forward(request: Request):
         cfg["subtitle_forward"] = body
         _write_config(cfg)
     except Exception as e:
-        return JSONResponse({"ok": False, "error": str(e)})
+        return JSONResponse({"ok": False, "error": _error_reason(e, "設定存不進去")})
     _audit("config.changed", request, item="forward")
     return {"ok": True}
 
@@ -1862,16 +1883,30 @@ async def api_files(request: Request):
 
 
 # ── 逐字稿編輯（v2.35.0）：會後改錯字、講者取名字與合併、存檔後重產字幕與 HTML、重新產生摘要 ──
-# 讀取＝read；存檔與重新摘要＝admin。路徑只收 logs/ 底下的 .txt（resolve 之後檢查 parents，跟 /logs 下載同一套）
+# 讀取＝read；存檔與重新摘要＝admin。只收 logs/ 底下的 .txt
+def _path_key(p):
+    """比對路徑用：分隔符號、大小寫（Windows）、Unicode 組合方式（macOS 的 HFS+ 會拆開）都統一"""
+    return os.path.normcase(unicodedata.normalize("NFC", str(p).replace("\\", "/")))
+
+
 def _transcript_path(rel):
-    logs_dir = (BASE_DIR / "logs").resolve()
-    rel = str(rel or "").replace("\\", "/")
-    if rel.startswith("logs/"):
-        rel = rel[5:]
-    target = (logs_dir / rel).resolve()
-    if logs_dir not in target.parents or target.suffix.lower() != ".txt" or not target.is_file():
+    """使用者指定的逐字稿 → logs/ 裡實際存在的那個檔案；沒有回 None。
+    **不拿 rel 去組路徑**：只跟 logs/ 裡列出來的檔案比對（v2.36.0 以前是組好再檢查有沒有跳出去；CodeQL py/path-injection）。
+    rel 可以是 logs/…、logs/ 底下的相對路徑，或完整路徑（處理完成的卡片送的）"""
+    want = _path_key(rel or "")
+    if not want.lower().endswith(".txt"):
         return None
-    return target
+    logs_dir = (BASE_DIR / "logs").resolve()
+    for f in logs_dir.rglob("*"):
+        if f.suffix.lower() != ".txt":
+            continue
+        sub = f.relative_to(logs_dir)
+        if want not in (_path_key(sub), _path_key(Path("logs") / sub), _path_key(f), _path_key(BASE_DIR / "logs" / sub)):
+            continue
+        target = f.resolve()                 # 捷徑（symlink）指到 logs/ 外面的不給
+        if logs_dir in target.parents and target.suffix.lower() == ".txt" and target.is_file():
+            return target
+    return None
 
 
 def _transcript_mod():
@@ -1942,9 +1977,10 @@ async def api_transcript_save(request: Request, body: dict = {}):
         r = await asyncio.to_thread(jt.save, str(target), str(body.get("sha") or ""), body.get("edits") or {},
                                     body.get("names") or {}, body.get("merge") or {})
     except jt.TranscriptError as e:
-        return JSONResponse({"ok": False, "error": str(e)}, status_code=409 if "被改過" in str(e) else 400)
+        return JSONResponse({"ok": False, "error": e.message}, status_code=409 if e.conflict else 400)
     except (ValueError, TypeError) as e:
-        return JSONResponse({"ok": False, "error": f"修改內容格式不對：{e}"}, status_code=400)
+        print(f"[WebUI] 逐字稿的修改內容格式不對：{type(e).__name__}", flush=True)     # 原文可能有逐字稿內容，不印
+        return JSONResponse({"ok": False, "error": "修改內容格式不對"}, status_code=400)
     r["ok"] = True
     _audit("transcript.saved", request, file=target.name)
     return JSONResponse(r)
@@ -2030,20 +2066,21 @@ async def api_upload_file(request: Request, file: UploadFile = FastFile(...)):
     if dest.resolve().parent != rec_dir:       # 雙重保險：最後的路徑一定在 recordings/ 裡
         return JSONResponse({"ok": False, "error": "路徑不允許"}, status_code=400)
     limit, size = _UPLOAD_MAX_MB * 1048576, 0
-    try:
-        with open(dest, "wb") as f:
-            while True:
-                chunk = await file.read(1048576)
-                if not chunk:
-                    break
-                size += len(chunk)
-                if size > limit:
-                    raise ValueError(f"檔案超過上限 {_UPLOAD_MAX_MB} MB")
-                f.write(chunk)
-    except ValueError as e:
+    too_big = False
+    with open(dest, "wb") as f:
+        while True:
+            chunk = await file.read(1048576)
+            if not chunk:
+                break
+            size += len(chunk)
+            if size > limit:
+                too_big = True
+                break
+            f.write(chunk)
+    if too_big:
         dest.unlink(missing_ok=True)
         _audit("upload.rejected", request, level="warn", reason="size", status=413, size_bytes=size)
-        return JSONResponse({"ok": False, "error": str(e)}, status_code=413)
+        return JSONResponse({"ok": False, "error": f"檔案超過上限 {_UPLOAD_MAX_MB} MB"}, status_code=413)
     _audit("upload.done", request, file=dest.name, size_bytes=size)
     return JSONResponse({"ok": True, "name": dest.name, "size": round(size / 1048576, 1),
                          "path": str(dest), "rel": f"recordings/{dest.name}"})
@@ -2244,7 +2281,7 @@ async def api_start(request: Request, body: dict = {}):
                 _write_config(_c)
                 _audit("config.changed", request, item="llm_api_key", value="set")
         except Exception as e:
-            return JSONResponse({"status": "error", "error": f"API 金鑰存不進設定檔：{e}"}, status_code=500)
+            return JSONResponse({"status": "error", "error": _error_reason(e, "API 金鑰存不進設定檔")}, status_code=500)
     if body.get("source") in ("tts", "tts_file"):
         if _tts is None:
             return JSONResponse({"status": "error", "error": _TTS_MISSING}, status_code=503)
