@@ -31,7 +31,16 @@
       <span class="nav-sep" aria-hidden="true"></span>
       <a class="btn btn-ghost btn-sm" href="sop.html" aria-current="page"><span class="zh">完整手冊</span><span class="en">Manual</span></a>
       <a class="btn btn-ghost btn-sm" href="https://github.com/jasoncheng7115/jt-live-whisper" target="_blank" rel="noopener">GitHub</a>
-      <button class="btn btn-ghost btn-sm" id="langBtn" type="button">English</button>
+    </div>
+    <div class="langsw">
+      <button class="btn btn-ghost btn-sm" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="語言 / Language">
+        <svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>
+        <span class="lang-cur"><span class="zh">繁體中文</span><span class="en">English</span></span><span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-lang="zh" lang="zh-Hant" aria-checked="true">繁體中文</button>
+        <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="false">English</button>
+      </div>
     </div>
   </div>
 </nav>

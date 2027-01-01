@@ -2,15 +2,48 @@
 (function(){
   // 中英雙語切換（記住偏好）
   var btn = document.getElementById('langBtn');
+  var menu = document.getElementById('langMenu');
+  var items = menu ? Array.prototype.slice.call(menu.querySelectorAll('[data-lang]')) : [];
   var KEY = 'jtlw-doc-lang';
   if (localStorage.getItem(KEY) === 'en') document.body.classList.add('lang-en');
-  function setBtn(){ if (btn) btn.textContent = document.body.classList.contains('lang-en') ? '繁體中文' : 'English'; }
-  setBtn();
-  if (btn) btn.addEventListener('click', function(){
-    document.body.classList.toggle('lang-en');
-    localStorage.setItem(KEY, document.body.classList.contains('lang-en') ? 'en' : 'zh');
-    setBtn();
-  });
+  function curLang(){ return document.body.classList.contains('lang-en') ? 'en' : 'zh'; }
+  function markLang(){
+    items.forEach(function(b){ b.setAttribute('aria-checked', String(b.dataset.lang === curLang())); });
+  }
+  function openLang(v){
+    menu.hidden = !v;
+    btn.setAttribute('aria-expanded', String(v));
+  }
+  markLang();
+  if (btn && menu){
+    btn.addEventListener('click', function(){
+      openLang(menu.hidden);
+      if (!menu.hidden) items.filter(function(b){ return b.dataset.lang === curLang(); })[0].focus({preventScroll:true});
+    });
+    items.forEach(function(b){
+      b.addEventListener('click', function(){
+        document.body.classList.toggle('lang-en', b.dataset.lang === 'en');
+        localStorage.setItem(KEY, b.dataset.lang);
+        markLang(); openLang(false); btn.focus({preventScroll:true});
+      });
+    });
+    // 點選單外面、按 Esc、用 Tab 離開都要關；上下鍵換項目
+    document.addEventListener('click', function(e){
+      if (!menu.hidden && !menu.parentNode.contains(e.target)) openLang(false);
+    });
+    menu.parentNode.addEventListener('focusout', function(e){
+      if (e.relatedTarget && !menu.parentNode.contains(e.relatedTarget)) openLang(false);
+    });
+    menu.parentNode.addEventListener('keydown', function(e){
+      if (menu.hidden) return;
+      if (e.key === 'Escape'){ openLang(false); btn.focus({preventScroll:true}); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        var i = items.indexOf(document.activeElement), d = e.key === 'ArrowDown' ? 1 : -1;
+        items[(i + d + items.length) % items.length].focus();
+      }
+    });
+  }
 
   // 點擊擷圖放大（lightbox）
   var lb = document.getElementById('lightbox');

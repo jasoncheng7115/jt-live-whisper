@@ -34,7 +34,16 @@
       <a class="btn btn-ghost btn-sm" href="sop.html"><span class="zh">完整手冊</span><span class="en">Manual</span></a>
       <a class="btn btn-ghost btn-sm" href="https://github.com/jasoncheng7115/jt-live-whisper" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-sponsor btn-sm zh nav-sponsor" href="https://p.ecpay.com.tw/4CADF26" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9.2C.6 8.4 2.3 4.5 6 4.5c2.5 0 4.6 1.5 6 3.6 1.4-2.1 3.5-3.6 6-3.6 3.7 0 5.4 3.9 3.8 7.3C19.5 16.4 12 21 12 21z"/></svg>贊助</a>
-      <button class="btn btn-ghost btn-sm" id="langBtn" type="button">English</button>
+    </div>
+    <div class="langsw">
+      <button class="btn btn-ghost btn-sm" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="語言 / Language">
+        <svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg>
+        <span class="lang-cur"><span class="zh">繁體中文</span><span class="en">English</span></span><span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-lang="zh" lang="zh-Hant" aria-checked="true">繁體中文</button>
+        <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="false">English</button>
+      </div>
     </div>
   </div>
 </nav>
