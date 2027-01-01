@@ -11,7 +11,7 @@
 
 核心功能涵蓋即時語音轉錄、中日韓英即時翻譯字幕、離線音訊檔批次處理、講者辨識（Speaker Diarization）、以及 LLM 會議摘要產出。採用系統音訊層級擷取（macOS 使用內建 ScreenCaptureKit，免安裝驅動；Windows 使用 WASAPI Loopback；Linux 使用 PipeWire / PulseAudio 的 monitor 來源），**理論上任何軟體的聲音輸出都能即時處理**：線上會議（Zoom、Teams、Meet）、YouTube、Podcast、串流影片等，不限定特定應用程式。所有 AI 推論皆由地端模型完成，全程不經過第三方雲端 API。
 
-Author: Jason Cheng (Jason Tools)
+Author: Jason Cheng
 
 ![即時英翻中字幕運作中](images/realtime-en2zh-1.png)
 
@@ -1038,6 +1038,17 @@ cd C:\jt-live-whisper
 
 &nbsp;
 
+## 贊助
+
+這個專案由 Jason Cheng 開發與維護。如果對你有幫助，歡迎贊助，讓專案能持續更新與修補安全問題。
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E8%B4%8A%E5%8A%A9-e57000?style=for-the-badge)](https://p.ecpay.com.tw/4CADF26)
+
+- 支援信用卡、Apple Pay、ATM 虛擬帳號（新台幣）
+- 贊助是自願支持，不包含技術支援或其他服務
+
+&nbsp;
+
 ## License
 
 本專案的程式碼採用 [Apache License 2.0](LICENSE) 授權。
@@ -1051,4 +1062,4 @@ cd C:\jt-live-whisper
 台灣念法使用中華民國教育部《重編國語辭典修訂本》（CC BY-ND 3.0 TW，經 [g0v 萌典](https://github.com/g0v/moedict-data) 取得），
 都在安裝時下載，不隨本專案散布。
 
-Copyright 2026 Jason Cheng (Jason Tools)
+Copyright 2026 Jason Cheng
