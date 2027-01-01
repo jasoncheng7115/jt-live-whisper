@@ -38,6 +38,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-f
 /* 連結型按鈕（完整手冊、GitHub）要跟 <button>（English）長得一樣：
    .nav-links a 的字型規則比 .btn-sm 優先，不寫這行它們會變成 14px 一般粗細 */
 .nav-links .btn{font-size:13px;font-weight:600}
+/* 首頁的贊助按鈕（只有中文版）：手機放在品牌那一行右邊 */
+.nav-in > .nav-sponsor-m{display:none}
+@media(min-width:821px) and (max-width:920px){.nav-links:has(.nav-sponsor){gap:10px}.nav-in:has(.nav-sponsor) .brand{white-space:nowrap}}
 /* 「本頁」列：本頁段落的錨點，放在頂部導覽列下方（不跟著捲動） */
 .page-nav{background:#f8fafc;border-bottom:1px solid var(--line);font-size:13.5px}
 .page-nav-in{display:flex;align-items:center;gap:16px;min-height:42px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
@@ -108,6 +111,8 @@ section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px s
     -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
   .nav-links::-webkit-scrollbar{display:none}
   .nav-links > *{flex:0 0 auto}
+  .nav-links .nav-sponsor{display:none}
+  .nav-in > .nav-sponsor-m{display:inline-flex;margin-left:auto}
   [id]{scroll-margin-top:110px}
 }
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 2px 10px rgba(15,23,42,.04);transition:.18s}
