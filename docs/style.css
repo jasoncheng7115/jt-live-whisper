@@ -59,6 +59,12 @@ body.lang-en .lang-note.en{display:block}
 .btn-primary:hover{background:var(--blue-h);text-decoration:none}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--blue);text-decoration:none}
+/* 贊助：暖橘色，跟 README 徽章同色系；導覽列用淺底，不搶藍色的安裝按鈕 */
+.btn.btn-sponsor{background:#fff3e6;border-color:#f2bd85;color:#a84a00;gap:5px;white-space:nowrap}
+.btn.btn-sponsor:hover{background:#ffe6cc;border-color:#e57000;text-decoration:none}
+.btn.btn-sponsor svg{color:#e57000}
+.btn.btn-sponsor-solid{background:#c25400;color:#fff;box-shadow:0 4px 14px rgba(229,112,0,.28)}
+.btn.btn-sponsor-solid:hover{background:#a84a00;text-decoration:none}
 .btn-sm{padding:6px 12px;font-size:13px}
 
 /* hero */
